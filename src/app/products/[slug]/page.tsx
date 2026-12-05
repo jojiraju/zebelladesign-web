@@ -9,10 +9,12 @@ import { SizeGuide } from "@/components/product/SizeGuide";
 import { RecentlyViewed, RecordView } from "@/components/product/ClientProductList";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { ProductActions } from "@/components/product/ProductActions";
+import { ShareWhatsApp } from "@/components/product/ShareWhatsApp";
 import { Price } from "@/components/ui/Price";
 import { getProductBySlug, getPublishedProducts, getSettings, toPublicProduct } from "@/lib/server/catalog";
 import { effectivePrice, totalAvailable } from "@/lib/commerce/catalog-rules";
 import { abs } from "@/lib/site";
+import { formatINR } from "@/lib/commerce/money";
 
 type Props = { params: Promise<{ slug: string }> };
 export const revalidate = 60;
@@ -98,6 +100,7 @@ export default async function ProductPage({ params }: Props) {
             {p.isDemo && process.env.ALLOW_DEMO_PURCHASES !== "true" ? <p className="mt-8 text-sm text-taupe-deep">Demo products cannot be purchased.</p> : (
               <ProductPurchase hideWishlist product={p} sizeGuide={p.sizeGuide ? <SizeGuide><RichText html={p.sizeGuide} /></SizeGuide> : undefined} deliveryNote={settings.pincodeCheck?.enabled ? settings.pincodeCheck.note ?? "" : undefined} />
             )}
+            <ShareWhatsApp name={p.name} price={formatINR(effectivePrice(p))} url={abs(`/products/${p.slug}`)} className="mt-4 w-full sm:w-auto" />
             <div className="mt-10 border-y border-line">
               {detail("Details", p.description, true)}
               {detail("Fabric", p.fabric)}
