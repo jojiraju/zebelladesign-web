@@ -5,17 +5,16 @@ import type { Product } from "./types";
 const product = (slug: string, videoUrl?: string) => ({ id: slug, slug, videoUrl }) as unknown as Product;
 
 describe("getReelProducts", () => {
-  it("puts products with a CMS reel first, keeping catalogue order, then photo reels", () => {
+  it("keeps only products with a CMS reel video, in catalogue order", () => {
     const out = getReelProducts([product("a"), product("b", "https://api/media/b.mp4"), product("c"), product("d", "https://api/media/d.mp4")]);
-    expect(out.map((p) => p.slug)).toEqual(["b", "d", "a", "c"]);
+    expect(out.map((p) => p.slug)).toEqual(["b", "d"]);
   });
 
   it("leaves video URLs as the CMS set them", () => {
-    const out = getReelProducts([product("a"), product("b", "https://api/media/b.mp4")]);
-    expect(out.map((p) => p.videoUrl)).toEqual(["https://api/media/b.mp4", undefined]);
+    expect(getReelProducts([product("b", "https://api/media/b.mp4")])[0].videoUrl).toBe("https://api/media/b.mp4");
   });
 
-  it("is all photo reels when no product has a video", () => {
-    expect(getReelProducts([product("a"), product("b")]).every((p) => !p.videoUrl)).toBe(true);
+  it("is empty when no product has a reel, so the reel sections hide", () => {
+    expect(getReelProducts([product("a"), product("b", "")])).toEqual([]);
   });
 });

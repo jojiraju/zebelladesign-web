@@ -36,7 +36,7 @@ export default async function HomePage() {
   if (fresh.length < 4) fresh = products;
   fresh = fresh.slice(0, 10);
 
-  // Shop-from-reels: products with a CMS reel video first, then the rest; each reel opens a buying card.
+  // Shop-from-reels: only products with a reel uploaded in the CMS (section hidden when none); each reel opens a buying card.
   const reelProducts = getReelProducts(products).slice(0, 12).map(toPublicProduct);
 
   // Offer banner headline: the genuine biggest markdown in the catalogue (hidden when nothing is on sale).
