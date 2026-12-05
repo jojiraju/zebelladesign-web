@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Heart, Loader2, Minus, Plus, ShoppingBag, Truck, Zap } from "lucide-react";
+import { Check, Heart, Loader2, Minus, Plus, ShoppingBag, ShoppingCart, Truck } from "lucide-react";
 import { useCart } from "@/components/providers/CartProvider";
 import { useWishlist } from "@/components/providers/WishlistProvider";
 import { useToast } from "@/components/providers/ToastProvider";
@@ -114,11 +114,11 @@ export function ProductPurchase({ product, sizeGuide, deliveryNote, onAdded, hid
       {error && <p role="alert" className="mt-4 text-sm text-danger">{error}</p>}
 
       <div className={`${compact ? "mt-4 gap-2" : "mt-8 gap-3"} flex flex-row items-stretch`}>
-        <button type="button" className={`btn btn-ghost !min-h-12 min-w-0 flex-1 !gap-2 ${compact ? "!px-3" : "!px-4"} !text-sm !normal-case !tracking-[0.08em]`} disabled={unavailable || phase === "adding"} onClick={(e) => add(false, e.currentTarget)}>
-          {phase === "adding" ? <Loader2 size={16} className="animate-spin" /> : phase === "added" ? <><Check size={16} /> Added</> : unavailable ? "Out of stock" : <><ShoppingBag size={16} strokeWidth={1.8} /> Add to Cart</>}
+        <button type="button" className={`btn btn-ghost group !min-h-12 min-w-0 flex-1 !gap-2 ${compact ? "!px-3" : "!px-4"} !text-sm !normal-case !tracking-[0.08em]`} disabled={unavailable || phase === "adding"} onClick={(e) => add(false, e.currentTarget)}>
+          {phase === "adding" ? <Loader2 size={16} className="animate-spin" /> : phase === "added" ? <><Check size={16} /> Added</> : unavailable ? "Out of stock" : <><ShoppingCart size={17} strokeWidth={1.8} className="shrink-0 transition-transform duration-300 group-hover:scale-110" /> Add to Cart</>}
         </button>
         <div className="contents">
-          <button type="button" className={`btn btn-solid !min-h-12 min-w-0 flex-1 !gap-2 ${compact ? "!px-3" : "!px-4"} !text-sm !normal-case !tracking-[0.08em]`} disabled={unavailable || phase === "adding"} onClick={() => add(true)}><Zap size={16} strokeWidth={1.8} /> Buy Now</button>
+          <button type="button" className={`btn btn-solid group !min-h-12 min-w-0 flex-1 !gap-2 ${compact ? "!px-3" : "!px-4"} !text-sm !normal-case !tracking-[0.08em]`} disabled={unavailable || phase === "adding"} onClick={() => add(true)}><ShoppingBag size={17} strokeWidth={1.8} className="shrink-0 transition-transform duration-300 group-hover:scale-110" /> Buy Now</button>
           {!hideWishlist && (
             <button type="button" onClick={(e) => { const added = wish.toggle(product.id); if (added) flyTo("wishlist", flySource() ?? e.currentTarget, product.images[0]?.url); toast(added ? "Saved to your wishlist" : "Removed from wishlist"); }} aria-pressed={wished} aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
               className={`btn btn-ghost !min-h-12 shrink-0 !px-0 ${compact ? "w-12" : "w-14"}`}><Heart size={18} className={`transition-all duration-300 ${wished ? "scale-110 fill-gold-deep text-gold-deep" : ""}`} /></button>
