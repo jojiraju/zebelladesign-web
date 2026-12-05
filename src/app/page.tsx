@@ -36,8 +36,8 @@ export default async function HomePage() {
   if (fresh.length < 4) fresh = products;
   fresh = fresh.slice(0, 10);
 
-  // Shop-from-reels: products with a video first, then the rest; each reel opens a buying card.
-  const reelProducts = (await getReelProducts(products)).slice(0, 12).map(toPublicProduct);
+  // Shop-from-reels: products with a CMS reel video first, then the rest; each reel opens a buying card.
+  const reelProducts = getReelProducts(products).slice(0, 12).map(toPublicProduct);
 
   // Offer banner headline: the genuine biggest markdown in the catalogue (hidden when nothing is on sale).
   const maxOff = products.reduce((m, p) => Math.max(m, discountPercent(p.price, effectivePrice(p))), 0);
