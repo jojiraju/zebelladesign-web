@@ -3,17 +3,13 @@ import { ShopReels } from "@/components/home/ShopReels";
 import { Emblem } from "@/components/home/Emblem";
 import { ScrollMarquee } from "@/components/home/ScrollMarquee";
 import { AdCarousel } from "@/components/home/AdCarousel";
-import { buildAdSlides } from "@/lib/home-ads";
-import { getAdBanners } from "@/lib/ad-banners";
 import { getReelProducts } from "@/lib/reels";
 import { CategoryRail, BestSellers, NewArrivals, TrustStrip } from "@/components/home/Shelves";
-import { discountPercent } from "@/lib/commerce/money";
-import { effectivePrice } from "@/lib/commerce/catalog-rules";
 import { AllProducts } from "@/components/home/AllProducts";
 import { ScrollStatement } from "@/components/ui/fx";
 import { FOUNDER, STORY_QUOTE } from "@/lib/story";
 import { BrandStory, Testimonials } from "@/components/home/Sections";
-import { getCategories, getCollections, getHomepage, getPublishedProducts, getTestimonials, toPublicProduct } from "@/lib/server/catalog";
+import { getAdvertisements, getCategories, getCollections, getHomepage, getPublishedProducts, getTestimonials, toPublicProduct } from "@/lib/server/catalog";
 
 export const revalidate = 60;
 
@@ -21,8 +17,8 @@ export const revalidate = 60;
 const ALL_PRODUCTS_CAP = 200;
 
 export default async function HomePage() {
-  const [home, products, categories, collections, testimonials] = await Promise.all([
-    getHomepage(), getPublishedProducts(), getCategories(), getCollections(), getTestimonials(),
+  const [home, products, categories, collections, testimonials, ads] = await Promise.all([
+    getHomepage(), getPublishedProducts(), getCategories(), getCollections(), getTestimonials(), getAdvertisements(),
   ]);
 
   // Best sellers: flagged first, then by units sold.
@@ -39,12 +35,7 @@ export default async function HomePage() {
   // Shop-from-reels: only products with a reel uploaded in the CMS (section hidden when none); each reel opens a buying card.
   const reelProducts = getReelProducts(products).slice(0, 12).map(toPublicProduct);
 
-  // Offer banner headline: the genuine biggest markdown in the catalogue (hidden when nothing is on sale).
-  const maxOff = products.reduce((m, p) => Math.max(m, discountPercent(p.price, effectivePrice(p))), 0);
-
-  // Advertisement carousel: sale, new arrivals, favourites, a collection and the reels — all built from real catalogue data.
-  const adBanners = await getAdBanners(); // ready-made images in /public/ads win over the generated slides
-  const adSlides = buildAdSlides({ maxOff, best, fresh, reels: reelProducts, collections, products });
+  // Advertisement carousel: CMS → Advertisements only (published, inside their dates, in CMS order); hidden when there are none.
 
   const railCategories = categories.filter((c) => c.visible !== false);
 
@@ -56,7 +47,7 @@ export default async function HomePage() {
       <ScrollMarquee words={collections.map((c) => c.name)} />
       <NewArrivals products={fresh.map(toPublicProduct)} />
       <ShopReels products={reelProducts} />
-      <AdCarousel slides={adSlides} banners={adBanners} />
+      <AdCarousel ads={ads} />
       <TrustStrip />
       <AllProducts products={products.slice(0, ALL_PRODUCTS_CAP).map(toPublicProduct)} categories={railCategories.map((c) => ({ slug: c.slug, name: c.name }))} />
 

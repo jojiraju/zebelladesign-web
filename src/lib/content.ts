@@ -103,6 +103,20 @@ export interface Banner {
   order?: number;
 }
 
+/** Homepage advertisement carousel slide (CMS → Advertisements): a ready-made picture with the offer in it, and its link. */
+export interface Advertisement {
+  id: string;
+  /** Describes the picture for screen readers. */
+  title: string;
+  desktopImage?: string;
+  mobileImage?: string;
+  href?: string;
+  status: "draft" | "published";
+  startsAt?: number | null;
+  endsAt?: number | null;
+  order?: number;
+}
+
 export interface Testimonial {
   id: string;
   name: string;
