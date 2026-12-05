@@ -100,7 +100,7 @@ export default async function ProductPage({ params }: Props) {
             {p.isDemo && process.env.ALLOW_DEMO_PURCHASES !== "true" ? <p className="mt-8 text-sm text-taupe-deep">Demo products cannot be purchased.</p> : (
               <ProductPurchase hideWishlist product={p} sizeGuide={p.sizeGuide ? <SizeGuide><RichText html={p.sizeGuide} /></SizeGuide> : undefined} deliveryNote={settings.pincodeCheck?.enabled ? settings.pincodeCheck.note ?? "" : undefined} />
             )}
-            <ShareWhatsApp name={p.name} price={formatINR(effectivePrice(p))} url={abs(`/products/${p.slug}`)} className="mt-4 w-full sm:w-auto" />
+            <ShareWhatsApp name={p.name} price={formatINR(effectivePrice(p))} url={abs(`/products/${p.slug}`)} className="mt-4" />
             <div className="mt-10 border-y border-line">
               {detail("Details", p.description, true)}
               {detail("Fabric", p.fabric)}
