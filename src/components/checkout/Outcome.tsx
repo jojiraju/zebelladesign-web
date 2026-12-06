@@ -66,7 +66,7 @@ export function SuccessView({ orderId }: { orderId: string }) {
   if (order && !paid && isPaymentSettled(order)) return (
     <div className="mx-auto max-w-xl py-16 sm:py-24">
       <div className={`${card} px-6 py-12 text-center sm:px-10`}>
-        <p className="eyebrow">Order {order.id}</p>
+        <p className="eyebrow">Order ID {order.id}</p>
         <h1 className="mt-3 font-serif text-3xl sm:text-4xl">{orderStatusLabel(order)}</h1>
         <p className="mt-4 text-taupe-deep">This order has been updated since it was placed. See your order for the details.</p>
         <Link href={`/account/orders/${order.id}`} className="btn btn-ghost mt-8">View order</Link>
@@ -85,7 +85,7 @@ export function SuccessView({ orderId }: { orderId: string }) {
           <span className="relative mx-auto grid h-20 w-20 place-items-center rounded-full bg-ivory text-gold-deep ring-8 ring-ivory/20"><Check size={38} strokeWidth={2.2} aria-hidden /></span>
           <p className="relative mt-6 text-[0.7rem] font-semibold uppercase tracking-[0.26em] text-ivory/80">Order confirmed</p>
           <h1 className="relative mt-2 font-serif text-4xl sm:text-6xl">Thank you{order.shippingAddress.fullName ? `, ${order.shippingAddress.fullName.split(" ")[0]}` : ""}</h1>
-          <p className="relative mx-auto mt-4 max-w-lg text-ivory/85">Your payment of <b className="text-ivory">{formatINR(order.total)}</b> was received for order <b className="text-ivory">{order.id}</b>. A confirmation has been sent to {order.email}.</p>
+          <p className="relative mx-auto mt-4 max-w-lg text-ivory/85">Your payment of <b className="text-ivory">{formatINR(order.total)}</b> was received for order ID <b className="text-ivory">{order.id}</b>. A confirmation has been sent to {order.email}.</p>
           {order.paymentMode === "test" && <p className="relative mx-auto mt-4 inline-block rounded-full bg-ivory/15 px-4 py-1.5 text-xs">This was a TEST payment — no real money was charged.</p>}
           <div className="relative mt-8 flex flex-wrap justify-center gap-3">
             <Link href={`/account/orders/${order.id}`} className="btn btn-light">View order <ArrowRight size={15} className="arrow" aria-hidden /></Link>
