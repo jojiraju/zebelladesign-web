@@ -6,8 +6,6 @@ import { AdCarousel } from "@/components/home/AdCarousel";
 import { getReelProducts } from "@/lib/reels";
 import { CategoryRail, BestSellers, NewArrivals, TrustStrip } from "@/components/home/Shelves";
 import { AllProducts } from "@/components/home/AllProducts";
-import { ScrollStatement } from "@/components/ui/fx";
-import { FOUNDER, STORY_QUOTE } from "@/lib/story";
 import { BrandStory, Testimonials } from "@/components/home/Sections";
 import { getAdvertisements, getCategories, getCollections, getHomepage, getPublishedProducts, getTestimonials, toPublicProduct } from "@/lib/server/catalog";
 
@@ -51,8 +49,7 @@ export default async function HomePage() {
       <TrustStrip />
       <AllProducts products={products.slice(0, ALL_PRODUCTS_CAP).map(toPublicProduct)} categories={railCategories.map((c) => ({ slug: c.slug, name: c.name }))} />
 
-      {/* The story, brand and social sections stay at the bottom for anyone who doesn't open the full list. */}
-      <ScrollStatement panel text={STORY_QUOTE} eyebrow="Our story" byline={{ name: FOUNDER.name, role: FOUNDER.role, image: FOUNDER.image }} cta={{ href: "/about", label: "Read our story" }} />
+      {/* The brand and social sections stay at the bottom for anyone who doesn't open the full list. */}
       <BrandStory story={home.brandStory} />
       <Emblem message={home.editorialMessage || "Designed to be remembered."} />
       <Testimonials items={testimonials} />

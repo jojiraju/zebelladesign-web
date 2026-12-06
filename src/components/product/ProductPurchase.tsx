@@ -66,7 +66,6 @@ export function ProductPurchase({ product, sizeGuide, deliveryNote, onAdded, hid
   }
 
   const wished = wish.has(product.id);
-  const lowNote = variant && available > 0 && available <= Math.max(product.lowStockThreshold, 1) ? `Only ${available} left` : null;
 
   return (
     <div>
@@ -105,8 +104,8 @@ export function ProductPurchase({ product, sizeGuide, deliveryNote, onAdded, hid
           <span className="w-10 text-center tabular-nums" aria-live="polite">{qty}</span>
           <button type="button" className="grid h-11 w-12 place-items-center rounded-full transition hover:bg-blush disabled:opacity-40" disabled={qty >= maxQty} onClick={() => setQty(qty + 1)} aria-label="Increase quantity"><Plus size={14} /></button>
         </div>
-        <p className={`inline-flex items-center gap-2 text-sm ${unavailable ? "rounded-full bg-red-50 px-3 py-1 font-medium text-danger" : lowNote ? "text-gold-deep" : "text-ok"}`} aria-live="polite">
-          {unavailable ? "Out of stock" : lowNote ?? (variant ? "In stock" : (needsSize(product) || needsColor(product)) ? "Select options" : "")}
+        <p className={`inline-flex items-center gap-2 text-sm ${unavailable ? "rounded-full bg-red-50 px-3 py-1 font-medium text-danger" : "text-ok"}`} aria-live="polite">
+          {unavailable ? "Out of stock" : (variant ? "In stock" : (needsSize(product) || needsColor(product)) ? "Select options" : "")}
         </p>
       </div>
 
