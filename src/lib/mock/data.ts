@@ -2,7 +2,7 @@
  * Demo content shown while no backend is configured (NEXT_PUBLIC_API_URL unset). Built from specs.ts.
  * Nothing here is real inventory, customers or reviews — it exists to demo the storefront.
  */
-import type { Banner, HomepageContent, StoreSettings, Testimonial } from "../content";
+import type { HomepageContent, StoreSettings, Testimonial } from "../content";
 import { DEFAULT_SETTINGS } from "../content";
 import type { Address, Category, Collection, Coupon, Order, Product, Variant } from "../types";
 import { CATEGORY_DEFS, COLLECTION_DEFS, COLORS, PRODUCT_SPECS } from "./specs";
@@ -131,10 +131,6 @@ export const MOCK_HOMEPAGE: HomepageContent = {
   social: [...PRODUCT_SPECS].sort((a, b) => Number(!!photos[`${b.slug}-1`]) - Number(!!photos[`${a.slug}-1`])).slice(0, 6).map((p) => ({ imageUrl: productImg(p.slug, 1), href: `/products/${p.slug}`, alt: `${p.name}, styled` })),
   editorialMessage: "Designed to be remembered.",
 };
-
-export const MOCK_BANNERS: Banner[] = [
-  { id: "b1", heading: "The Christmas Collection", description: "Velvet frocks, festive gowns and sets in red, green and gold.", ctaLabel: "Shop Christmas", href: "/collections/christmas-collection", desktopImage: "/art/banner.svg", modelImages: ["/art/cut-xmas-gown.webp", "/art/cut-xmas-green.webp", "/art/cut-xmas-red2.webp"], status: "published", order: 0 },
-];
 
 export const MOCK_TESTIMONIALS: Testimonial[] = [
   { id: "t1", name: "Ananya S.", location: "Bengaluru", quote: "The anarkali fits beautifully and the colour is exactly like the photos. Got so many compliments at the wedding.", verified: true, status: "published" },

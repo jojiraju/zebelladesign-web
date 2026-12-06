@@ -6,7 +6,7 @@
 import { buildQuote } from "../commerce/pricing";
 import { DEFAULT_SETTINGS } from "../content";
 import type { CartItemInput, Product } from "../types";
-import { MOCK_BANNERS, MOCK_CATEGORIES, MOCK_COLLECTIONS, MOCK_COUPON, MOCK_HOMEPAGE, MOCK_ORDERS, MOCK_PRODUCTS, MOCK_SETTINGS, MOCK_TESTIMONIALS } from "./data";
+import { MOCK_CATEGORIES, MOCK_COLLECTIONS, MOCK_COUPON, MOCK_HOMEPAGE, MOCK_ORDERS, MOCK_PRODUCTS, MOCK_SETTINGS, MOCK_TESTIMONIALS } from "./data";
 
 const K = { user: "zebella.mock.user", profile: "zebella.mock.profile", cart: "zebella.mock.cart" };
 
@@ -28,7 +28,6 @@ export function mockCatalog(path: string): unknown | undefined {
   if (p === "/catalog/collections") return MOCK_COLLECTIONS;
   if (p === "/content/settings") return MOCK_SETTINGS;
   if (p === "/content/homepage") return MOCK_HOMEPAGE;
-  if (p === "/content/banners") return MOCK_BANNERS;
   if (p === "/content/testimonials") return MOCK_TESTIMONIALS;
   return undefined;
 }

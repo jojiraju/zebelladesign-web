@@ -87,22 +87,6 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
   social: [],
 };
 
-export interface Banner {
-  id: string;
-  heading: string;
-  description?: string;
-  ctaLabel?: string;
-  href?: string;
-  desktopImage?: string;
-  mobileImage?: string;
-  /** Optional cut-out model photos (transparent PNG/WebP). When present the card shows them over a themed backdrop. */
-  modelImages?: string[];
-  status: "draft" | "published";
-  startsAt?: number | null;
-  endsAt?: number | null;
-  order?: number;
-}
-
 /** Homepage advertisement carousel slide (CMS → Advertisements): a ready-made picture with the offer in it, and its link. */
 export interface Advertisement {
   id: string;
