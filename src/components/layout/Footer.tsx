@@ -98,9 +98,10 @@ export function Footer({ settings, categories }: { settings: StoreSettings; cate
 
       {/* Bottom bar */}
       <div className="relative border-t border-ivory/10">
-        <div className="container-x flex flex-col items-center justify-between gap-4 py-6 text-xs text-ivory/60 sm:flex-row sm:pr-20" /* room for the floating Back-to-top button */>
+        <div className="container-x flex flex-col items-center justify-between gap-4 py-6 text-xs text-ivory/60 sm:flex-row">
           <p>© {new Date().getFullYear()} Zebella Designs. All rights reserved.</p>
-          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          {/* sm:mr-16 leaves room for the floating Back-to-top button */}
+          <ul className="sm:mr-16 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <li><Link className="link-underline" href="/privacy-policy">Privacy</Link></li>
             <li><Link className="link-underline" href="/terms">Terms</Link></li>
             <li><Link className="link-underline" href="/shipping-policy">Shipping</Link></li>          </ul>
