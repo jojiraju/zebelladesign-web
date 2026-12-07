@@ -1,6 +1,7 @@
 import type { CartItemInput, Product, Variant } from "../types";
 
-export const MAX_QTY_PER_LINE = 10;
+/** A sanity bound only: the real limit is the stock on hand. Matches MAX_QTY_PER_LINE in the API. */
+export const MAX_QTY_PER_LINE = 999;
 
 /** The price a customer actually pays per unit. Sale price only counts when genuinely lower. */
 export function effectivePrice(p: Pick<Product, "price" | "salePrice">): number {

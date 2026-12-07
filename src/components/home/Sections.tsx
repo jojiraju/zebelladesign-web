@@ -6,9 +6,8 @@ import { Reveal, WordReveal, ParallaxFrame } from "@/components/ui/motion";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { EmptyState } from "@/components/ui/Skeletons";
-import type { Banner, FeaturedTile, HomepageContent, StoreSettings, Testimonial } from "@/lib/content";
+import type { FeaturedTile, HomepageContent, StoreSettings, Testimonial } from "@/lib/content";
 import type { Product } from "@/lib/types";
-import { PromoBanner } from "./PromoBanner";
 import { FOUNDER, STORY_CHAPTERS } from "@/lib/story";
 
 export function SectionHead({ eyebrow, title, href, linkLabel = "View all" }: { eyebrow?: string; title: string; href?: string; linkLabel?: string }) {
@@ -97,16 +96,6 @@ export function FeaturedProducts({ products, backendReady }: { products: Product
           <Link href="/shop" className="btn btn-ghost">Browse the shop</Link>
         </EmptyState>
       )}
-    </section>
-  );
-}
-
-/* ---------- Promotional banners (CMS) ---------- */
-export function PromoBanners({ banners }: { banners: Banner[] }) {
-  if (!banners.length) return null;
-  return (
-    <section className="container-x mt-24 space-y-6 sm:mt-32" aria-label="Promotions">
-      {banners.slice(0, 3).map((b) => <PromoBanner key={b.id} banner={b} />)}
     </section>
   );
 }

@@ -208,7 +208,7 @@ export function OrdersView() {
         <li key={o.id}>
           <Link href={`/account/orders/${o.id}`} className={`${card} group flex flex-wrap items-center gap-x-6 gap-y-3 p-5 transition hover:-translate-y-0.5 hover:border-gold`}>
             <span className="flex -space-x-3">{o.items.slice(0, 3).map((i) => <Thumb key={i.productId + i.variantId} src={i.image} className="w-14" />)}</span>
-            <span className="min-w-0 flex-1 basis-40"><span className="block whitespace-nowrap font-medium">{o.id}</span><span className="block text-sm text-taupe-deep">{date(o.createdAt)} · {countItems(o)} {countItems(o) === 1 ? "item" : "items"}</span></span>
+            <span className="min-w-0 flex-1 basis-40"><span className="block whitespace-nowrap font-medium"><span className="mr-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-taupe-deep">Order ID</span>{o.id}</span><span className="block text-sm text-taupe-deep">{date(o.createdAt)} · {countItems(o)} {countItems(o) === 1 ? "item" : "items"}</span></span>
             <StatusChip order={o} />
             <span className="font-serif text-2xl tabular-nums">{formatINR(o.total)}</span>
             <ChevronRight size={18} className="text-taupe transition group-hover:translate-x-0.5 group-hover:text-espresso" aria-hidden />
@@ -240,7 +240,7 @@ export function OrderDetailView({ orderId }: { orderId: string }) {
 
       <div className={`${card} p-6 sm:p-8`}>
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div><p className="eyebrow">Order</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">{order.id}</h2><p className="mt-1 text-sm text-taupe-deep">Placed {date(order.createdAt)}{order.paymentMode === "test" && " · TEST payment"}</p></div>
+          <div><p className="eyebrow">Order ID</p><h2 className="mt-2 font-serif text-3xl sm:text-4xl">{order.id}</h2><p className="mt-1 text-sm text-taupe-deep">Placed {date(order.createdAt)}{order.paymentMode === "test" && " · TEST payment"}</p></div>
           <StatusChip order={order} />
         </div>
         {order.fulfillmentStatus !== "cancelled" && step >= 0 && (

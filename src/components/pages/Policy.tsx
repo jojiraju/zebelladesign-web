@@ -2,11 +2,12 @@ import Link from "next/link";
 import { RichText } from "@/components/ui/RichText";
 import { getSettings } from "@/lib/server/catalog";
 import { ListingHeader } from "@/components/shop/Listing";
+import { DEFAULT_POLICIES } from "@/lib/policies";
 
-/** Policy text is owned by the business (edited in the CMS). We deliberately ship no invented legal copy. */
+/** Policy text comes from the CMS (Store settings → Policies); empty ones fall back to the built-in text. */
 export async function PolicyPage({ title, policyKey }: { title: string; policyKey: "shipping" | "returns" | "privacy" | "terms" }) {
   const { policies, contact } = await getSettings();
-  const text = policies[policyKey]?.trim();
+  const text = policies?.[policyKey]?.trim() || DEFAULT_POLICIES[policyKey]?.trim();
   return (
     <div className="container-x py-12 sm:py-20">
       <ListingHeader eyebrow="Customer care" title={title} />

@@ -1,10 +1,13 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ART } from "@/lib/art";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronLeft, ChevronRight, Expand, Play, X, ZoomIn } from "lucide-react";
 import type { ProductImage } from "@/lib/types";
+
+const noop = () => () => {};
 
 /**
  * Gallery: thumbnails (vertical on desktop, strip on mobile), hover-zoom on desktop,
@@ -17,16 +20,27 @@ export function ProductGallery({ images, name, videoUrl }: { images: ProductImag
   ];
   const [i, setI] = useState(0);
   const [full, setFull] = useState(false);
+  const [dir, setDir] = useState(1); // slide direction in the full-screen view
+  const imageAt = slides.flatMap((s, n) => (s.type === "image" ? [n] : [])); // the video is skipped full screen
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const track = useRef<HTMLDivElement>(null);
+  const mounted = useSyncExternalStore(noop, () => true, () => false); // the portal needs document.body, so client only
 
-  const go = useCallback((n: number) => setI((n + slides.length) % slides.length), [slides.length]);
+  // Full screen: step to the next/previous photo, wrapping around.
+  const step = (by: 1 | -1) => {
+    if (imageAt.length < 2) return;
+    setDir(by);
+    setI((cur) => imageAt[(Math.max(0, imageAt.indexOf(cur)) + by + imageAt.length) % imageAt.length]);
+  };
+  const stepRef = useRef(step); // lets the key listener below use the latest photo list without re-subscribing
+  useEffect(() => { stepRef.current = step; });
 
   // Keep the swipe track in sync when a thumbnail is chosen.
+  // While full screen is open the track is hidden: jump there instantly, so its scroll events can't pull `i` back.
   useEffect(() => {
     const t = track.current;
-    if (t) t.scrollTo({ left: t.clientWidth * i, behavior: "smooth" });
-  }, [i]);
+    if (t) t.scrollTo({ left: t.clientWidth * i, behavior: full ? "instant" : "smooth" });
+  }, [i, full]);
 
   useEffect(() => {
     if (!full) return;
@@ -34,12 +48,12 @@ export function ProductGallery({ images, name, videoUrl }: { images: ProductImag
     document.body.style.overflow = "hidden";
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape") setFull(false);
-      if (e.key === "ArrowRight") go(i + 1);
-      if (e.key === "ArrowLeft") go(i - 1);
+      if (e.key === "ArrowRight") stepRef.current(1);
+      if (e.key === "ArrowLeft") stepRef.current(-1);
     };
     window.addEventListener("keydown", key);
     return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", key); };
-  }, [full, i, go]);
+  }, [full]);
 
   if (!slides.length) return <div className="relative aspect-[3/4] w-full overflow-hidden bg-cream"><Image src={ART.productPlaceholder} alt={name} fill priority sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" /></div>;
   const cur = slides[i];
@@ -67,7 +81,7 @@ export function ProductGallery({ images, name, videoUrl }: { images: ProductImag
 
       <div>
         {/* mobile: native snap carousel */}
-        <div ref={track} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto lg:hidden" onScroll={(e) => { const t = e.currentTarget; const n = Math.round(t.scrollLeft / t.clientWidth); if (n !== i) setI(n); }}>
+        <div ref={track} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto lg:hidden" onScroll={(e) => { if (full) return; const t = e.currentTarget; const n = Math.round(t.scrollLeft / t.clientWidth); if (n !== i) setI(n); }}>
           {slides.map((s, n) => (
             <div key={n} data-fly-source className="relative aspect-[3/4] w-full shrink-0 snap-center overflow-hidden bg-cream">
               {s.type === "image" ? <Image src={s.img.url} alt={s.img.alt || `${name} — view ${n + 1}`} fill priority={n === 0} sizes="100vw" className="object-cover" onClick={() => setFull(true)} /> : <video src={s.url} controls playsInline className="h-full w-full object-cover" />}
@@ -116,19 +130,34 @@ export function ProductGallery({ images, name, videoUrl }: { images: ProductImag
         </div>
       </div>
 
-      <AnimatePresence>
+      {/* Rendered on <body>: inside the gallery's z-20 layer the header and bottom bar would cover it. */}
+      {mounted && createPortal(<AnimatePresence>
         {full && cur.type === "image" && (
           <motion.div role="dialog" aria-modal="true" aria-label={`${name} images`} className="fixed inset-0 z-[90] bg-ivory" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <button autoFocus onClick={() => setFull(false)} aria-label="Close" className="absolute right-4 top-4 z-10 grid h-12 w-12 place-items-center"><X size={26} strokeWidth={1.3} /></button>
-            {slides.length > 1 && <>
-              <button onClick={() => go(i - 1)} aria-label="Previous image" className="absolute left-3 top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center"><ChevronLeft size={30} strokeWidth={1.2} /></button>
-              <button onClick={() => go(i + 1)} aria-label="Next image" className="absolute right-3 top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center"><ChevronRight size={30} strokeWidth={1.2} /></button>
+            {imageAt.length > 1 && <>
+              <button onClick={() => step(-1)} aria-label="Previous image" className="absolute left-3 top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/70 backdrop-blur"><ChevronLeft size={30} strokeWidth={1.2} /></button>
+              <button onClick={() => step(1)} aria-label="Next image" className="absolute right-3 top-1/2 z-10 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full bg-white/70 backdrop-blur"><ChevronRight size={30} strokeWidth={1.2} /></button>
             </>}
-            <div className="relative h-full w-full"><Image src={cur.img.url} alt={cur.img.alt || name} fill sizes="100vw" className="object-contain p-6" /></div>
-            <p className="absolute bottom-4 left-0 right-0 text-center text-xs tracking-[0.3em] text-taupe-deep">{i + 1} / {slides.length}</p>
+            {/* Swipe left/right to change photo; the photo follows the finger and slides in from the side. */}
+            <div className="relative h-full w-full overflow-hidden">
+              <AnimatePresence initial={false} custom={dir} mode="popLayout">
+                <motion.div key={i} custom={dir} className="absolute inset-0 touch-pan-y"
+                  variants={{ enter: (d: number) => ({ x: `${d * 100}%` }), center: { x: 0 }, exit: (d: number) => ({ x: `${d * -100}%` }) }}
+                  initial="enter" animate="center" exit="exit" transition={{ type: "tween", duration: 0.32, ease: [0.4, 0, 0.2, 1] }}
+                  drag={imageAt.length > 1 ? "x" : false} dragConstraints={{ left: 0, right: 0 }} dragElastic={0.7}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.x < -60 || info.velocity.x < -500) step(1);
+                    else if (info.offset.x > 60 || info.velocity.x > 500) step(-1);
+                  }}>
+                  <Image src={cur.img.url} alt={cur.img.alt || name} fill sizes="100vw" draggable={false} className="pointer-events-none select-none object-contain p-6" />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+            <p className="absolute bottom-4 left-0 right-0 text-center text-xs tracking-[0.3em] text-taupe-deep">{imageAt.indexOf(i) + 1} / {imageAt.length}</p>
           </motion.div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>, document.body)}
     </div>
   );
 }

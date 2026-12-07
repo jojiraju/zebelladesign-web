@@ -7,7 +7,7 @@ const line = (variantId: string, quantity: number) => ({ productId: "p1", varian
 describe("mergeCarts", () => {
   it("sums matching lines up to the cap and keeps the rest", () => {
     expect(mergeCarts([line("a", 2)], [line("a", 3), line("b", 1)])).toEqual([line("a", 5), line("b", 1)]);
-    expect(mergeCarts([line("a", 9)], [line("a", 9)])).toEqual([line("a", MAX_QTY_PER_LINE)]);
+    expect(mergeCarts([line("a", 600)], [line("a", 600)])).toEqual([line("a", MAX_QTY_PER_LINE)]);
   });
 });
 

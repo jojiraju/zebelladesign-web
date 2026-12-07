@@ -4,7 +4,7 @@ import { isApiConfigured, useMockApi } from "../api/client";
 import { mockCatalog } from "../mock/api";
 import {
   DEFAULT_HOMEPAGE, DEFAULT_SETTINGS,
-  type Banner, type HomepageContent, type StoreSettings, type Testimonial,
+  type Advertisement, type HomepageContent, type StoreSettings, type Testimonial,
 } from "../content";
 import type { Category, Collection, Product } from "../types";
 
@@ -50,11 +50,12 @@ export const getSettings = async (): Promise<StoreSettings> =>
 export const getHomepage = async (): Promise<HomepageContent> =>
   ({ ...DEFAULT_HOMEPAGE, ...(await read<Partial<HomepageContent>>("/content/homepage", {}, CONTENT_TAG)) });
 
-/** GET /content/banners -> Banner[] (published; the API may or may not pre-filter by schedule) */
-export const getBanners = async (): Promise<Banner[]> => {
+/** GET /content/advertisements -> Advertisement[] for the homepage carousel. The API already keeps to published ads inside
+ *  their dates; checked again here so a cached response never shows an expired offer. */
+export const getAdvertisements = async (): Promise<Advertisement[]> => {
   const now = Date.now();
-  return (await read<Banner[]>("/content/banners", [], CONTENT_TAG))
-    .filter((b) => (!b.startsAt || b.startsAt <= now) && (!b.endsAt || b.endsAt >= now))
+  return (await read<Advertisement[]>("/content/advertisements", [], CONTENT_TAG))
+    .filter((a) => a.status !== "draft" && (a.desktopImage || a.mobileImage) && (!a.startsAt || a.startsAt <= now) && (!a.endsAt || a.endsAt > now))
     .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 };
 

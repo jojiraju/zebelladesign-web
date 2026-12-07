@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Heart, Loader2, Minus, Plus, Truck } from "lucide-react";
+import { Check, Heart, Loader2, Minus, Plus, ShoppingBag, ShoppingCart, Truck } from "lucide-react";
 import { useCart } from "@/components/providers/CartProvider";
 import { useWishlist } from "@/components/providers/WishlistProvider";
 import { useToast } from "@/components/providers/ToastProvider";
@@ -66,7 +66,6 @@ export function ProductPurchase({ product, sizeGuide, deliveryNote, onAdded, hid
   }
 
   const wished = wish.has(product.id);
-  const lowNote = variant && available > 0 && available <= Math.max(product.lowStockThreshold, 1) ? `Only ${available} left` : null;
 
   return (
     <div>
@@ -105,20 +104,20 @@ export function ProductPurchase({ product, sizeGuide, deliveryNote, onAdded, hid
           <span className="w-10 text-center tabular-nums" aria-live="polite">{qty}</span>
           <button type="button" className="grid h-11 w-12 place-items-center rounded-full transition hover:bg-blush disabled:opacity-40" disabled={qty >= maxQty} onClick={() => setQty(qty + 1)} aria-label="Increase quantity"><Plus size={14} /></button>
         </div>
-        <p className={`inline-flex items-center gap-2 text-sm ${unavailable ? "rounded-full bg-red-50 px-3 py-1 font-medium text-danger" : lowNote ? "text-gold-deep" : "text-ok"}`} aria-live="polite">
-          {unavailable ? "Out of stock" : lowNote ?? (variant ? "In stock" : (needsSize(product) || needsColor(product)) ? "Select options" : "")}
+        <p className={`inline-flex items-center gap-2 text-sm ${unavailable ? "rounded-full bg-red-50 px-3 py-1 font-medium text-danger" : "text-ok"}`} aria-live="polite">
+          {unavailable ? "Out of stock" : (variant ? "In stock" : (needsSize(product) || needsColor(product)) ? "Select options" : "")}
         </p>
       </div>
 
       {soldOutSel && <p className="mt-3 text-sm text-taupe-deep">This colour and size is out of stock — try another option.</p>}
       {error && <p role="alert" className="mt-4 text-sm text-danger">{error}</p>}
 
-      <div className={`${compact ? "mt-4 flex-row items-stretch gap-2" : "mt-8 flex-col gap-3"} flex`}>
-        <button type="button" className={`btn btn-ghost !min-h-12 ${compact ? "min-w-0 flex-1 !px-3" : "w-full"} !text-sm !normal-case !tracking-[0.08em]`} disabled={unavailable || phase === "adding"} onClick={(e) => add(false, e.currentTarget)}>
-          {phase === "adding" ? <Loader2 size={16} className="animate-spin" /> : phase === "added" ? <><Check size={16} /> Added</> : unavailable ? "Out of stock" : <>Add to Cart</>}
+      <div className={`${compact ? "mt-4 gap-2" : "mt-8 gap-3"} flex flex-row items-stretch`}>
+        <button type="button" className={`btn btn-ghost group !min-h-12 min-w-0 flex-1 !gap-2 ${compact ? "!px-3" : "!px-4"} !text-sm !normal-case !tracking-[0.08em]`} disabled={unavailable || phase === "adding"} onClick={(e) => add(false, e.currentTarget)}>
+          {phase === "adding" ? <Loader2 size={16} className="animate-spin" /> : phase === "added" ? <><Check size={16} /> Added</> : unavailable ? "Out of stock" : <><ShoppingCart size={17} strokeWidth={1.8} className="shrink-0 transition-transform duration-300 group-hover:scale-110" /> Add to Cart</>}
         </button>
-        <div className={compact ? "contents" : "flex gap-3"}>
-          <button type="button" className={`btn btn-solid !min-h-12 ${compact ? "min-w-0 !px-3" : "w-full"} flex-1 !text-sm !normal-case !tracking-[0.08em]`} disabled={unavailable || phase === "adding"} onClick={() => add(true)}>Buy Now</button>
+        <div className="contents">
+          <button type="button" className={`btn btn-solid group !min-h-12 min-w-0 flex-1 !gap-2 ${compact ? "!px-3" : "!px-4"} !text-sm !normal-case !tracking-[0.08em]`} disabled={unavailable || phase === "adding"} onClick={() => add(true)}><ShoppingBag size={17} strokeWidth={1.8} className="shrink-0 transition-transform duration-300 group-hover:scale-110" /> Buy Now</button>
           {!hideWishlist && (
             <button type="button" onClick={(e) => { const added = wish.toggle(product.id); if (added) flyTo("wishlist", flySource() ?? e.currentTarget, product.images[0]?.url); toast(added ? "Saved to your wishlist" : "Removed from wishlist"); }} aria-pressed={wished} aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
               className={`btn btn-ghost !min-h-12 shrink-0 !px-0 ${compact ? "w-12" : "w-14"}`}><Heart size={18} className={`transition-all duration-300 ${wished ? "scale-110 fill-gold-deep text-gold-deep" : ""}`} /></button>
