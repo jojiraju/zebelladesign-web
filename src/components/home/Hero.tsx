@@ -11,7 +11,24 @@ const ease = [0.22, 1, 0.36, 1] as const;
 /** Full-bleed campaign hero. Sits under the transparent header (-mt-20 cancels the sticky header's flow space). */
 /** Carousel when 2+ slides are supplied, otherwise the single campaign hero. */
 export function Hero({ hero, slides }: { hero: HeroSlide; slides?: HeroSlide[] }) {
-  return slides && slides.length > 1 ? <HeroCarousel slides={slides} /> : <SingleHero hero={hero} />;
+  if (slides && slides.length > 1) return <HeroCarousel slides={slides} />;
+  return hero.textInImage && (hero.imageUrl || hero.mobileImageUrl) ? <BannerHero hero={hero} /> : <SingleHero hero={hero} />;
+}
+
+/** Finished artwork (text already in the picture): just the image, as a link, on every screen. */
+function BannerHero({ hero }: { hero: HeroSlide }) {
+  const href = hero.ctaHref || "/shop";
+  const mobile = hero.mobileImageUrl || hero.imageUrl!;
+  return (
+    <>
+      <Link href={href} aria-label={hero.heading} data-hero-banner className="relative hidden md:block">
+        <Image src={hero.imageUrl || mobile} alt={hero.heading} width={2073} height={759} priority sizes="100vw" className="h-auto w-full" />
+      </Link>
+      <Link href={href} aria-label={hero.heading} className="relative -mt-20 block h-[calc(100svh-5.5rem)] max-h-[44rem] overflow-hidden bg-blush md:hidden">
+        <Image src={mobile} alt={hero.heading} fill priority sizes="100vw" className="object-cover object-top" />
+      </Link>
+    </>
+  );
 }
 
 function SingleHero({ hero }: { hero: HeroSlide }) {
@@ -28,12 +45,7 @@ function SingleHero({ hero }: { hero: HeroSlide }) {
 
   return (
     <>
-    {hero.textInImage && hero.imageUrl && (
-      <Link href={hero.ctaHref || "/shop"} aria-label={hero.heading} data-hero-banner className="relative hidden md:block">
-        <Image src={hero.imageUrl} alt={hero.heading} width={2073} height={759} priority sizes="100vw" className="h-auto w-full" />
-      </Link>
-    )}
-    <section ref={ref} className={`relative -mt-20 flex min-h-[100svh] items-end overflow-hidden bg-espresso text-ivory ${hero.textInImage && hero.imageUrl ? "md:hidden" : ""}`} aria-label="Featured campaign">
+    <section ref={ref} className="relative -mt-20 flex min-h-[100svh] items-end overflow-hidden bg-espresso text-ivory" aria-label="Featured campaign">
       <motion.div className="absolute inset-0" style={{ y, scale }}>
         <Image src={mobile} alt="" fill priority sizes="100vw" className="object-cover md:hidden" />
         <Image src={desktop} alt="" fill priority sizes="100vw" className="hidden object-cover md:block" />
