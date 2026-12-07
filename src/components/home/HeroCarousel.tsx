@@ -31,7 +31,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   }, []);
 
   const s = slides[index];
-  const banner = !!(s.textInImage && s.imageUrl);
+  const banner = !!(s.textInImage && (s.imageUrl || s.mobileImageUrl));
   const auto = !reduce;
 
   return (
@@ -56,7 +56,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
           {banner ? (
             <>
               {/* The artwork carries its own text on every screen; mobile uses the mobile artwork when one is set. */}
-              <div className="absolute inset-0 hidden md:block"><BannerSlide s={s} reduce={!!reduce} /></div>
+              <div className="absolute inset-0 hidden md:block"><BannerSlide s={{ ...s, imageUrl: s.imageUrl || s.mobileImageUrl }} reduce={!!reduce} /></div>
               <div className="absolute inset-0 md:hidden"><BannerSlide s={{ ...s, imageUrl: s.mobileImageUrl || s.imageUrl }} reduce={!!reduce} fit="object-top" /></div>
             </>
           ) : <PhotoSlide s={s} dir={dir} reduce={!!reduce} />}
