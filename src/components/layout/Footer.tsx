@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUp, Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { LogoFull } from "@/components/ui/Logo";
 import { NewsletterForm } from "./NewsletterForm";
 import type { StoreSettings } from "@/lib/content";
@@ -98,14 +98,12 @@ export function Footer({ settings, categories }: { settings: StoreSettings; cate
 
       {/* Bottom bar */}
       <div className="relative border-t border-ivory/10">
-        <div className="container-x flex flex-col items-center justify-between gap-4 py-6 text-xs text-ivory/60 sm:flex-row">
+        <div className="container-x flex flex-col items-center justify-between gap-4 py-6 text-xs text-ivory/60 sm:flex-row sm:pr-20" /* room for the floating Back-to-top button */>
           <p>© {new Date().getFullYear()} Zebella Designs. All rights reserved.</p>
           <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <li><Link className="link-underline" href="/privacy-policy">Privacy</Link></li>
             <li><Link className="link-underline" href="/terms">Terms</Link></li>
-            <li><Link className="link-underline" href="/shipping-policy">Shipping</Link></li>
-            <li><a href="#top" className="inline-flex items-center gap-2 rounded-full border border-ivory/20 px-4 py-2 uppercase tracking-[0.16em] transition hover:border-rose-soft hover:text-white">Back to top <ArrowUp size={13} aria-hidden /></a></li>
-          </ul>
+            <li><Link className="link-underline" href="/shipping-policy">Shipping</Link></li>          </ul>
         </div>
       </div>
     </footer>

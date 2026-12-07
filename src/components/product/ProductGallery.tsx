@@ -75,7 +75,7 @@ export function ProductGallery({ images, name, videoUrl }: { images: ProductImag
     <div className="relative z-20 grid gap-4 lg:sticky lg:top-24 lg:grid-cols-[5.5rem_minmax(0,1fr)] lg:self-start">
       {/* desktop thumbs */}
       <div className="hidden lg:block lg:self-start">
-        <div className="no-scrollbar -m-1.5 flex max-h-[calc(100vh-9.5rem)] flex-col gap-2.5 overflow-y-auto p-1.5">{slides.map(thumb)}</div>
+        <div className="no-scrollbar -m-1.5 flex max-h-[calc(100svh-16.5rem)] flex-col gap-2.5 overflow-y-auto p-1.5">{slides.map(thumb)}</div>
         {slides.length > 1 && <p className="mt-3 text-center text-[0.68rem] font-medium uppercase tracking-[0.18em] text-taupe-deep tabular-nums" aria-live="polite">{i + 1} / {slides.length}</p>}
       </div>
 
@@ -91,8 +91,8 @@ export function ProductGallery({ images, name, videoUrl }: { images: ProductImag
 
         {/* desktop: lens on the photo + a magnified pane that opens to the right.
             The gallery sits at z-20, so the pane is always painted ABOVE the details column (never interleaved with it). */}
-        <div className="relative hidden lg:block lg:w-full">
-          <div data-fly-source className="relative aspect-[4/5] max-h-[calc(100vh-8rem)] w-full cursor-crosshair overflow-hidden bg-cream"
+        <div className="relative hidden lg:block lg:w-fit lg:max-w-full">
+          <div data-fly-source className="relative aspect-[4/5] h-[calc(100svh-14rem)] max-h-[48rem] min-h-[22rem] max-w-full cursor-crosshair overflow-hidden bg-cream"
             onMouseMove={(e) => { if (cur.type !== "image") return; const r = e.currentTarget.getBoundingClientRect(); setZoom({ x: Math.min(80, Math.max(20, ((e.clientX - r.left) / r.width) * 100)), y: Math.min(80, Math.max(20, ((e.clientY - r.top) / r.height) * 100)) }); }}
             onMouseLeave={() => setZoom(null)} onClick={() => cur.type === "image" && setFull(true)}>
             <AnimatePresence mode="wait">
