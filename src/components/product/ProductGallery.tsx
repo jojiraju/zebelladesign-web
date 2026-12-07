@@ -62,7 +62,7 @@ export function ProductGallery({ images, name, videoUrl }: { images: ProductImag
     const on = n === i;
     return (
       <button key={n} onClick={() => setI(n)} aria-label={`Show ${s.type === "video" ? "video" : `image ${n + 1}`}`} aria-current={on}
-        className={`group relative aspect-[3/4] w-full shrink-0 overflow-hidden bg-cream outline-none transition duration-300 focus-visible:ring-2 focus-visible:ring-gold-deep ${on ? "shadow-[0_14px_28px_-14px_rgba(143,74,91,.7)] ring-2 ring-gold ring-offset-2 ring-offset-ivory" : "opacity-70 ring-1 ring-line hover:-translate-y-0.5 hover:opacity-100 hover:ring-gold/60"}`}>
+        className={`group relative aspect-square w-full shrink-0 overflow-hidden bg-cream outline-none transition duration-300 focus-visible:ring-2 focus-visible:ring-gold-deep ${on ? "shadow-[0_14px_28px_-14px_rgba(143,74,91,.7)] ring-2 ring-gold ring-offset-2 ring-offset-ivory" : "opacity-70 ring-1 ring-line hover:-translate-y-0.5 hover:opacity-100 hover:ring-gold/60"}`}>
         {s.type === "image"
           ? <Image src={s.img.url} alt="" fill sizes="96px" className="object-cover object-top transition-transform duration-500 group-hover:scale-105" />
           : <span className="grid h-full place-items-center bg-espresso text-ivory"><Play size={20} fill="currentColor" /></span>}
@@ -75,7 +75,7 @@ export function ProductGallery({ images, name, videoUrl }: { images: ProductImag
     <div className="relative z-20 grid gap-4 lg:sticky lg:top-24 lg:grid-cols-[5.5rem_minmax(0,1fr)] lg:self-start">
       {/* desktop thumbs */}
       <div className="hidden lg:block lg:self-start">
-        <div className="no-scrollbar -m-1.5 flex max-h-[calc(100vh-10rem)] flex-col gap-3 overflow-y-auto p-1.5">{slides.map(thumb)}</div>
+        <div className="no-scrollbar -m-1.5 flex max-h-[calc(100vh-9.5rem)] flex-col gap-2.5 overflow-y-auto p-1.5">{slides.map(thumb)}</div>
         {slides.length > 1 && <p className="mt-3 text-center text-[0.68rem] font-medium uppercase tracking-[0.18em] text-taupe-deep tabular-nums" aria-live="polite">{i + 1} / {slides.length}</p>}
       </div>
 
@@ -92,7 +92,7 @@ export function ProductGallery({ images, name, videoUrl }: { images: ProductImag
         {/* desktop: lens on the photo + a magnified pane that opens to the right.
             The gallery sits at z-20, so the pane is always painted ABOVE the details column (never interleaved with it). */}
         <div className="relative hidden lg:block lg:w-full">
-          <div data-fly-source className="relative aspect-[4/5] cursor-crosshair overflow-hidden bg-cream"
+          <div data-fly-source className="relative aspect-[4/5] max-h-[calc(100vh-8rem)] w-full cursor-crosshair overflow-hidden bg-cream"
             onMouseMove={(e) => { if (cur.type !== "image") return; const r = e.currentTarget.getBoundingClientRect(); setZoom({ x: Math.min(80, Math.max(20, ((e.clientX - r.left) / r.width) * 100)), y: Math.min(80, Math.max(20, ((e.clientY - r.top) / r.height) * 100)) }); }}
             onMouseLeave={() => setZoom(null)} onClick={() => cur.type === "image" && setFull(true)}>
             <AnimatePresence mode="wait">
