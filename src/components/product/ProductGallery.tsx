@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import { ART } from "@/lib/art";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeft, ChevronRight, Expand, Play, X, ZoomIn } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Expand, Play, X, ZoomIn } from "lucide-react";
 import type { ProductImage } from "@/lib/types";
 
 const noop = () => () => {};
@@ -24,6 +24,7 @@ export function ProductGallery({ images, name, videoUrl }: { images: ProductImag
   const imageAt = slides.flatMap((s, n) => (s.type === "image" ? [n] : [])); // the video is skipped full screen
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const track = useRef<HTMLDivElement>(null);
+  const thumbs = useRef<HTMLDivElement>(null);
   const mounted = useSyncExternalStore(noop, () => true, () => false); // the portal needs document.body, so client only
 
   // Full screen: step to the next/previous photo, wrapping around.
@@ -42,6 +43,16 @@ export function ProductGallery({ images, name, videoUrl }: { images: ProductImag
     if (t) t.scrollTo({ left: t.clientWidth * i, behavior: full ? "instant" : "smooth" });
   }, [i, full]);
 
+  // Keep the chosen thumbnail in view in the desktop column (it scrolls when there are more photos than fit).
+  useEffect(() => {
+    const t = thumbs.current, b = t?.children[i] as HTMLElement | undefined;
+    if (!t || !b) return;
+    const top = b.offsetTop - t.offsetTop, pad = 8;
+    // Instant on purpose: a smooth scroll here is cancelled by the click's re-render and never moves.
+    if (top < t.scrollTop) t.scrollTop = top - pad;
+    else if (top + b.offsetHeight > t.scrollTop + t.clientHeight) t.scrollTop = top + b.offsetHeight - t.clientHeight + pad;
+  }, [i]);
+
   useEffect(() => {
     if (!full) return;
     const prev = document.body.style.overflow;
@@ -57,6 +68,8 @@ export function ProductGallery({ images, name, videoUrl }: { images: ProductImag
 
   if (!slides.length) return <div className="relative aspect-[3/4] w-full overflow-hidden bg-cream"><Image src={ART.productPlaceholder} alt={name} fill priority sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" /></div>;
   const cur = slides[i];
+  const go = (by: 1 | -1) => setI((c) => (c + by + slides.length) % slides.length); // desktop arrows, wrapping around
+  const arrow = "grid place-items-center rounded-full bg-white/90 text-espresso shadow-sm backdrop-blur transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-deep";
 
   const thumb = (s: (typeof slides)[number], n: number) => {
     const on = n === i;
@@ -75,8 +88,15 @@ export function ProductGallery({ images, name, videoUrl }: { images: ProductImag
     <div className="relative z-20 grid gap-4 lg:sticky lg:top-24 lg:grid-cols-[5.5rem_minmax(0,1fr)] lg:self-start">
       {/* desktop thumbs */}
       <div className="hidden lg:block lg:self-start">
-        <div className="no-scrollbar -m-1.5 flex max-h-[calc(100svh-16.5rem)] flex-col gap-2.5 overflow-y-auto p-1.5">{slides.map(thumb)}</div>
-        {slides.length > 1 && <p className="mt-3 text-center text-[0.68rem] font-medium uppercase tracking-[0.18em] text-taupe-deep tabular-nums" aria-live="polite">{i + 1} / {slides.length}</p>}
+        {/* data-lenis-prevent: the page's smooth scrolling would otherwise swallow the mouse wheel here */}
+        <div ref={thumbs} data-lenis-prevent className="no-scrollbar -m-1.5 flex max-h-[calc(100svh-17.5rem)] flex-col gap-2.5 overflow-y-auto overscroll-contain p-1.5">{slides.map(thumb)}</div>
+        {slides.length > 1 && (
+          <div className="mt-2 flex items-center justify-between">
+            <button type="button" onClick={() => go(-1)} aria-label="Previous image" className={`${arrow} h-7 w-7 ring-1 ring-line`}><ChevronUp size={15} /></button>
+            <p className="text-[0.68rem] font-medium tracking-[0.12em] text-taupe-deep tabular-nums" aria-live="polite">{i + 1} / {slides.length}</p>
+            <button type="button" onClick={() => go(1)} aria-label="Next image" className={`${arrow} h-7 w-7 ring-1 ring-line`}><ChevronDown size={15} /></button>
+          </div>
+        )}
       </div>
 
       <div>
@@ -112,6 +132,13 @@ export function ProductGallery({ images, name, videoUrl }: { images: ProductImag
                 <span className="pointer-events-none absolute bottom-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-white/90 shadow-sm"><Expand size={16} /></span>
               </>
             )}
+            {slides.length > 1 && ([-1, 1] as const).map((by) => (
+              <button key={by} type="button" aria-label={by < 0 ? "Previous image" : "Next image"}
+                onClick={(e) => { e.stopPropagation(); go(by); }} onMouseMove={(e) => { e.stopPropagation(); setZoom(null); }}
+                className={`${arrow} absolute top-1/2 z-10 h-11 w-11 -translate-y-1/2 cursor-pointer ${by < 0 ? "left-3" : "right-3"}`}>
+                {by < 0 ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
+              </button>
+            ))}
           </div>
 
           <AnimatePresence>
