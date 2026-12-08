@@ -80,7 +80,7 @@ export function ListingHeader({ eyebrow, title, description, crumbs, image }: { 
     );
   }
 
-  // Banner: copy on the left, photo on the right (anchored to the top so faces are never cropped out).
+  // Banner: copy on the left, the whole photo on the right (never cropped, so the model is always in view).
   return (
     <header>
       {trail}
@@ -92,8 +92,10 @@ export function ListingHeader({ eyebrow, title, description, crumbs, image }: { 
           {description && <p className="mt-5 max-w-md leading-7 text-taupe-deep">{description}</p>}
           <a href="#products" className="btn btn-solid mt-8 w-fit">Shop the edit <ArrowDown size={15} aria-hidden /></a>
         </div>
-        <div className="relative aspect-[4/5] md:aspect-auto">
-          <Image src={image} alt="" fill priority sizes="(min-width:768px) 48vw, 100vw" className="object-cover object-top" />
+        <div className="relative aspect-[4/5] overflow-hidden md:aspect-auto">
+          {/* Blurred copy fills the frame; the full photo sits on top uncropped, whatever its shape. */}
+          <Image src={image} alt="" fill sizes="(min-width:768px) 48vw, 100vw" aria-hidden className="scale-110 object-cover opacity-80 blur-2xl" />
+          <Image src={image} alt="" fill priority sizes="(min-width:768px) 48vw, 100vw" className="object-contain" />
           <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-ivory/70 to-transparent md:block" />
         </div>
       </div>
