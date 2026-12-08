@@ -46,7 +46,7 @@ function AddressForm({ value, onChange, errors, prefix }: { value: Address; onCh
 function Section({ i, step, setStep, title, summary, children }: { i: number; step: number; setStep(n: number): void; title: string; summary?: string; children: React.ReactNode }) {
   const done = i < step, active = i === step;
   return (
-    <section className={`${card} ${active ? "ring-2 ring-gold/40" : ""} p-5 sm:p-7`} aria-labelledby={`s${i}`}>
+    <section className={`${card} ${active ? "ring-2 ring-gold/40" : ""} scroll-mt-28 p-5 sm:p-7`} aria-labelledby={`s${i}`}>
       <button type="button" id={`s${i}`} className="flex w-full items-center gap-4 text-left" onClick={() => done && setStep(i)} disabled={!done} aria-expanded={active}>
         <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full text-sm font-medium transition ${done ? "bg-gradient-to-br from-gold to-gold-deep text-white" : active ? "bg-espresso text-ivory" : "bg-cream text-taupe-deep"}`}>{done ? <Check size={16} aria-hidden /> : i + 1}</span>
         <span className="min-w-0 flex-1">
@@ -178,6 +178,19 @@ export function CheckoutFlow({ methods }: { methods: ShippingMethod[] }) {
   }
   const next = () => validate(step) && setStep(step + 1);
 
+  // When the step changes, the finished step collapses to one line and the page above gets much shorter, which
+  // left shoppers near the bottom. Bring the newly opened step's heading into view (below the sticky header).
+  const shownStep = useRef(step);
+  useEffect(() => {
+    if (shownStep.current === step) return; // first render: leave the page where it is
+    shownStep.current = step;
+    // Wait two frames for the collapse to lay out: a smooth scroll started during it is dropped by the browser.
+    let id = requestAnimationFrame(() => {
+      id = requestAnimationFrame(() => document.getElementById(`s${step}`)?.closest("section")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    });
+    return () => cancelAnimationFrame(id);
+  }, [step]);
+
   async function payNow() {
     if (key.current.sig !== sig) key.current = { sig, id: crypto.randomUUID().replace(/-/g, "") };
     setPaying(true); setPayError(null);
@@ -218,7 +231,8 @@ export function CheckoutFlow({ methods }: { methods: ShippingMethod[] }) {
   return (
     <>
     <Band step={step} total={quote ? formatINR(quote.total) : undefined} />
-    <div className="grid gap-8 lg:grid-cols-[1fr_26rem] lg:gap-10">
+    {/* minmax(0,…): without it a long one-line step summary (e.g. the shipping address) stretches the column past the screen on phones */}
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-10">
       <div className="space-y-4">
         {/* Mobile order summary */}
         <details className={`${card} lg:hidden`}>
@@ -289,7 +303,7 @@ export function CheckoutFlow({ methods }: { methods: ShippingMethod[] }) {
         </Section>
 
         <Section i={4} step={step} setStep={setStep} title="Review & pay">
-          <div className="rounded-xl bg-blush/40 p-4 text-sm leading-6">
+          <div className="rounded-xl bg-blush/40 p-4 text-sm leading-6 [overflow-wrap:anywhere]">
             <p>Delivering to <b>{ship.fullName}</b>, {ship.line1}{ship.line2 ? `, ${ship.line2}` : ""}, {ship.city}, {ship.state} {ship.pincode}</p>
             <p className="text-taupe-deep">Confirmation will be sent to <b className="text-espresso">{email}</b></p>
           </div>

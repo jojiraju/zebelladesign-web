@@ -37,6 +37,11 @@ body {
   overflow-x: clip;
 }
 
+/* Razorpay Checkout's overlay holds a rotated "Test Mode" ribbon placed 50px past the right edge (present, though
+   invisible, in live mode too). On iPhone that extra width makes Safari zoom the whole page out behind the payment
+   window. Clip the overlay to the screen. */
+.razorpay-container { overflow: hidden !important; max-width: 100vw; }
+
 ::selection { background: var(--color-gold); color: #fff; }
 
 h1, h2, h3, .font-serif { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.02em; font-variation-settings: "SOFT" 100, "opsz" 72; }
