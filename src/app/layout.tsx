@@ -7,6 +7,7 @@ import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBottomNav, SideNav } from "@/components/layout/MobileBottomNav";
+import { BackToTop } from "@/components/layout/BackToTop";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { getCategories, getCollections, getSettings } from "@/lib/server/catalog";
 import { siteUrl } from "@/lib/site";
@@ -38,6 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Footer settings={settings} categories={categories} />
           <MobileBottomNav />
           <SideNav />
+          <BackToTop />
           <CartDrawer />
         </Providers>
       </body>

@@ -100,8 +100,8 @@ export default async function ProductPage({ params }: Props) {
             {p.isDemo && process.env.ALLOW_DEMO_PURCHASES !== "true" ? <p className="mt-8 text-sm text-taupe-deep">Demo products cannot be purchased.</p> : (
               <ProductPurchase hideWishlist product={p} sizeGuide={p.sizeGuide ? <SizeGuide><RichText html={p.sizeGuide} /></SizeGuide> : undefined} deliveryNote={settings.pincodeCheck?.enabled ? settings.pincodeCheck.note ?? "" : undefined} />
             )}
-            {/* Same column grid as Add to Cart / Buy Now, so the share button is exactly one button wide. */}
-            <div className="mt-3 grid grid-cols-2 gap-3"><ShareWhatsApp name={p.name} price={formatINR(effectivePrice(p))} url={abs(`/products/${p.slug}`)} className="min-w-0" /></div>
+            {/* Same column grid as Add to Cart / Buy Now: one button wide on larger screens, full width on phones. */}
+            <div className="mt-3 grid grid-cols-2 gap-3"><ShareWhatsApp name={p.name} price={formatINR(effectivePrice(p))} url={abs(`/products/${p.slug}`)} className="min-w-0 max-sm:col-span-2" /></div>
             <div className="mt-10 border-y border-line">
               {detail("Details", p.description, true)}
               {detail("Fabric", p.fabric)}

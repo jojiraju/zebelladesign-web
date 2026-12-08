@@ -31,7 +31,7 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
   }, []);
 
   const s = slides[index];
-  const banner = !!(s.textInImage && s.imageUrl);
+  const banner = !!(s.textInImage && (s.imageUrl || s.mobileImageUrl));
   const auto = !reduce;
 
   return (
@@ -55,9 +55,9 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
         >
           {banner ? (
             <>
-              {/* Desktop: the artwork carries its own text. Mobile: the same photo with live text over it. */}
-              <div className="absolute inset-0 hidden md:block"><BannerSlide s={s} reduce={!!reduce} /></div>
-              <div className="absolute inset-0 md:hidden"><PhotoSlide s={{ ...s, imageUrl: s.mobileImageUrl || s.imageUrl }} dir={dir} reduce={!!reduce} /></div>
+              {/* The artwork carries its own text on every screen; mobile uses the mobile artwork when one is set. */}
+              <div className="absolute inset-0 hidden md:block"><BannerSlide s={{ ...s, imageUrl: s.imageUrl || s.mobileImageUrl }} reduce={!!reduce} /></div>
+              <div className="absolute inset-0 md:hidden"><BannerSlide s={{ ...s, imageUrl: s.mobileImageUrl || s.imageUrl }} reduce={!!reduce} fit="object-top" /></div>
             </>
           ) : <PhotoSlide s={s} dir={dir} reduce={!!reduce} />}
         </motion.div>
@@ -100,11 +100,11 @@ export function HeroCarousel({ slides }: { slides: HeroSlide[] }) {
 }
 
 /** Artwork that already contains its headline and button. */
-function BannerSlide({ s, reduce }: { s: HeroSlide; reduce: boolean }) {
+function BannerSlide({ s, reduce, fit = "" }: { s: HeroSlide; reduce: boolean; fit?: string }) {
   return (
     <Link href={s.ctaHref || "/shop"} aria-label={s.heading} className="absolute inset-0 block">
       <motion.div className="absolute inset-0" initial={{ scale: reduce ? 1 : 1.035 }} animate={{ scale: 1 }} transition={{ duration: 7, ease: "easeOut" }}>
-        <Image src={s.imageUrl!} alt={s.heading} fill priority sizes="100vw" className="object-cover" />
+        <Image src={s.imageUrl!} alt={s.heading} fill priority sizes="100vw" className={`object-cover ${fit}`} />
       </motion.div>
     </Link>
   );
