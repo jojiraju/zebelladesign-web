@@ -80,11 +80,11 @@ export function ListingHeader({ eyebrow, title, description, crumbs, image }: { 
     );
   }
 
-  // Banner: copy on the left, photo on the right (anchored to the top so faces are never cropped out).
+  // Banner: copy on the left, photo on the right. The photo column keeps the image's portrait 4:5 shape, so the whole picture shows.
   return (
     <header>
       {trail}
-      <div className="relative grid overflow-hidden rounded-[2rem] bg-gradient-to-br from-blush via-ivory to-cream shadow-[0_30px_70px_-45px_rgba(143,74,91,.6)] ring-1 ring-line md:min-h-[27rem] md:grid-cols-[0.85fr_1.15fr]">
+      <div className="relative grid overflow-hidden rounded-[2rem] bg-gradient-to-br from-blush via-ivory to-cream shadow-[0_30px_70px_-45px_rgba(143,74,91,.6)] ring-1 ring-line md:grid-cols-[minmax(0,1fr)_auto]">
         <div aria-hidden className="pointer-events-none absolute -left-16 -top-16 h-56 w-56 rounded-full bg-rose-soft/30 blur-2xl" />
         <div className="relative flex flex-col justify-center px-6 py-9 sm:px-9 md:py-12 lg:px-12">
           {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
@@ -92,8 +92,8 @@ export function ListingHeader({ eyebrow, title, description, crumbs, image }: { 
           {description && <p className="mt-5 max-w-md leading-7 text-taupe-deep">{description}</p>}
           <a href="#products" className="btn btn-solid mt-8 w-fit">Shop the edit <ArrowDown size={15} aria-hidden /></a>
         </div>
-        <div className="relative aspect-[4/5] md:aspect-auto">
-          <Image src={image} alt="" fill priority sizes="(min-width:768px) 48vw, 100vw" className="object-cover object-top" />
+        <div className="relative aspect-[4/5] md:h-[27rem] lg:h-[32rem]">
+          <Image src={image} alt="" fill priority sizes="(min-width:1024px) 410px, (min-width:768px) 350px, 100vw" className="object-cover object-top" />
           <span aria-hidden className="pointer-events-none absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-ivory/70 to-transparent md:block" />
         </div>
       </div>
