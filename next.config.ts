@@ -34,6 +34,10 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Fashion photos (fabric, embroidery, faces) looked soft at Next's default quality 75: the uploads are already
+    // WebP-compressed once by the API, so a second pass at 75 smeared fine detail. Allow only 90, so every
+    // <Image> (which asks for 75 by default) is served at 90 (Next maps that to AVIF ~56).
+    qualities: [90],
     // In development, re-optimise images almost immediately so replacing a file in /public (e.g. a new ad banner with the same name)
     // shows up right away. Production keeps Next's default long cache.
     ...(process.env.NODE_ENV === "development" ? { minimumCacheTTL: 1 } : {}),
