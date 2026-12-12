@@ -37,6 +37,8 @@ export default async function AboutPage() {
     { title: "Made to be loved", text: "Soft fabrics, true colours and a fit that flatters." },
   ];
   const story = s.imageUrl || "/art/story.svg";
+  // Small tilted photo in the hero: the first collection with a photo, else the brand illustration.
+  const inset = collections.find((c) => c.imageUrl)?.imageUrl || "/art/tile-signature.svg";
 
   return (
     <div className="overflow-x-clip pb-8">
@@ -60,7 +62,7 @@ export default async function AboutPage() {
             <Image src={story} alt="" fill priority sizes="(min-width:1024px) 30vw, 60vw" className="fx-breathe object-cover object-top" />
           </div>
           <div className="absolute bottom-0 left-0 h-[52%] w-[44%] -rotate-3 overflow-hidden rounded-3xl border-4 border-ivory shadow-[0_30px_60px_-30px_rgba(35,26,29,.5)]">
-            <Image src="/art/tile-signature.svg" alt="" fill sizes="(min-width:1024px) 20vw, 40vw" className="object-cover object-top" />
+            <Image src={inset} alt="" fill sizes="(min-width:1024px) 20vw, 40vw" className="object-cover object-top" />
           </div>
           <div className="fx-bob absolute left-[6%] top-[10%] flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_20px_40px_-24px_rgba(143,74,91,.7)]">
             <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-gold to-gold-deep text-white"><Heart size={18} aria-hidden /></span>
