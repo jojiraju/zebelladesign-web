@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Gem, Headphones, ShieldCheck, Undo2 } from "lucide-react";
+import { Gem, Headphones, Scissors, ShieldCheck } from "lucide-react";
 import { ProductCard } from "@/components/product/ProductCard";
 import { Reveal } from "@/components/ui/motion";
 import { ART } from "@/lib/art";
@@ -71,7 +71,7 @@ export function NewArrivals({ products }: { products: Product[] }) {
 const TRUST = [
   { icon: Gem, title: "Premium Quality", text: "Crafted with care, detail by detail" },
   { icon: Headphones, title: "24/7 Support", text: "Here whenever you need us" },
-  { icon: Undo2, title: "Easy Returns", text: "Hassle-free, no fuss" },
+  { icon: Scissors, title: "Custom Fit", text: "Tailored just for you" },
   { icon: ShieldCheck, title: "Secure Shopping", text: "Safe & protected checkout" },
 ];
 
