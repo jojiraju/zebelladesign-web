@@ -153,7 +153,7 @@ function BuyingCard({ product, onShopNow }: { product: Product; onShopNow: () =>
         <Link href={`/products/${product.slug}`} className="line-clamp-2 font-serif text-base leading-snug text-espresso hover:underline">{product.name}</Link>
         <PriceBlock product={product} />
         {soldOut ? (
-          <button type="button" disabled className="mt-2 h-[34px] min-w-[90px] cursor-not-allowed rounded-lg bg-gray-200 px-4 text-xs font-semibold text-gray-600">Sold out</button>
+          <button type="button" disabled className="mt-2 h-[34px] min-w-[90px] cursor-not-allowed rounded-lg bg-gray-200 px-4 text-xs font-semibold text-gray-600"><span className="inline-flex items-center gap-1"><X size={13} aria-hidden /> Sold out</span></button>
         ) : simple ? (
           <button type="button" onClick={addSimple} className={CTA}>Add to Cart <ShoppingBag size={14} aria-hidden /></button>
         ) : (

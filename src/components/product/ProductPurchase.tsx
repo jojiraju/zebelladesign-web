@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Heart, Loader2, Minus, Plus, ShoppingBag, ShoppingCart, Truck } from "lucide-react";
+import { Check, Heart, Loader2, Minus, Plus, ShoppingBag, ShoppingCart, Truck, X } from "lucide-react";
 import { useCart } from "@/components/providers/CartProvider";
 import { useWishlist } from "@/components/providers/WishlistProvider";
 import { useToast } from "@/components/providers/ToastProvider";
@@ -75,9 +75,9 @@ export function ProductPurchase({ product, sizeGuide, deliveryNote, onAdded, hid
           <div className="flex flex-wrap gap-3">
             {colors.map((c) => (
               <button key={c.name} type="button" onClick={() => { setColor(c.name); setError(null); }} aria-pressed={color === c.name} aria-label={`${c.name}${colorAvailable(c.name) ? "" : " (sold out)"}`}
-                className={`relative h-9 w-9 rounded-full border transition ${color === c.name ? "border-espresso ring-2 ring-gold ring-offset-2 ring-offset-ivory" : "border-line hover:border-taupe"} ${colorAvailable(c.name) ? "" : "opacity-40"}`}
+                className={`relative h-9 w-9 rounded-full border transition ${color === c.name ? "border-espresso ring-2 ring-gold ring-offset-2 ring-offset-ivory" : "border-line hover:border-taupe"} ${colorAvailable(c.name) ? "" : "opacity-70"}`}
                 style={{ background: c.hex || "#d8cbb8" }}>
-                {!colorAvailable(c.name) && <span className="absolute inset-0 m-auto h-px w-full rotate-45 bg-espresso/60" />}
+                {!colorAvailable(c.name) && <SoldOutCross />}
               </button>
             ))}
           </div>
@@ -90,8 +90,8 @@ export function ProductPurchase({ product, sizeGuide, deliveryNote, onAdded, hid
           <div className="flex flex-wrap gap-2">
             {sizes.map((s) => (
               <button key={s} type="button" onClick={() => { setSize(s); setError(null); }} aria-pressed={size === s} disabled={false}
-                className={`relative min-h-11 min-w-14 rounded-full border px-5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 active:scale-95 ${size === s ? "border-espresso bg-espresso text-white shadow-md" : "border-espresso/70 bg-white/60 hover:bg-blush hover:text-gold-deep"} ${sizeAvailable(s) ? "" : "!border-line text-taupe line-through"}`}>
-                {s}<span className="sr-only">{sizeAvailable(s) ? "" : " (sold out)"}</span>
+                className={`relative min-h-11 min-w-14 rounded-full border px-5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 active:scale-95 ${size === s ? "border-espresso bg-espresso text-white shadow-md" : "border-espresso/70 bg-white/60 hover:bg-blush hover:text-gold-deep"} ${sizeAvailable(s) ? "" : "!border-line text-taupe"}`}>
+                {s}{!sizeAvailable(s) && <SoldOutCross />}<span className="sr-only">{sizeAvailable(s) ? "" : " (sold out)"}</span>
               </button>
             ))}
           </div>
@@ -114,10 +114,10 @@ export function ProductPurchase({ product, sizeGuide, deliveryNote, onAdded, hid
 
       <div className={`${compact ? "mt-4 gap-2" : "mt-8 gap-3"} flex flex-row items-stretch`}>
         <button type="button" className={`btn btn-ghost group !min-h-12 min-w-0 flex-1 !gap-2 ${compact ? "!px-3" : "!px-4"} !text-sm !normal-case !tracking-[0.08em]`} disabled={unavailable || phase === "adding"} onClick={(e) => add(false, e.currentTarget)}>
-          {phase === "adding" ? <Loader2 size={16} className="animate-spin" /> : phase === "added" ? <><Check size={16} /> Added</> : unavailable ? "Out of stock" : <><ShoppingCart size={17} strokeWidth={1.8} className="shrink-0 transition-transform duration-300 group-hover:scale-110" /> Add to Cart</>}
+          {phase === "adding" ? <Loader2 size={16} className="animate-spin" /> : phase === "added" ? <><Check size={16} /> Added</> : unavailable ? <><X size={17} strokeWidth={1.8} className="shrink-0" aria-hidden /> Out of stock</> : <><ShoppingCart size={17} strokeWidth={1.8} className="shrink-0 transition-transform duration-300 group-hover:scale-110" /> Add to Cart</>}
         </button>
         <div className="contents">
-          <button type="button" className={`btn btn-solid group !min-h-12 min-w-0 flex-1 !gap-2 ${compact ? "!px-3" : "!px-4"} !text-sm !normal-case !tracking-[0.08em]`} disabled={unavailable || phase === "adding"} onClick={() => add(true)}><ShoppingBag size={17} strokeWidth={1.8} className="shrink-0 transition-transform duration-300 group-hover:scale-110" /> Buy Now</button>
+          <button type="button" className={`btn btn-solid group !min-h-12 min-w-0 flex-1 !gap-2 ${compact ? "!px-3" : "!px-4"} !text-sm !normal-case !tracking-[0.08em]`} disabled={unavailable || phase === "adding"} onClick={() => add(true)}>{unavailable ? <X size={17} strokeWidth={1.8} className="shrink-0" aria-hidden /> : <ShoppingBag size={17} strokeWidth={1.8} className="shrink-0 transition-transform duration-300 group-hover:scale-110" />} Buy Now</button>
           {!hideWishlist && (
             <button type="button" onClick={(e) => { const added = wish.toggle(product.id); if (added) flyTo("wishlist", flySource() ?? e.currentTarget, product.images[0]?.url); toast(added ? "Saved to your wishlist" : "Removed from wishlist"); }} aria-pressed={wished} aria-label={wished ? "Remove from wishlist" : "Add to wishlist"}
               className={`btn btn-ghost !min-h-12 shrink-0 !px-0 ${compact ? "w-12" : "w-14"}`}><Heart size={18} className={`transition-all duration-300 ${wished ? "scale-110 fill-gold-deep text-gold-deep" : ""}`} /></button>
@@ -137,5 +137,16 @@ export function ProductPurchase({ product, sizeGuide, deliveryNote, onAdded, hid
         </div>
       )}
     </div>
+  );
+}
+
+/** An X drawn over a sold-out size or colour option. */
+function SoldOutCross() {
+  return (
+    <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
+      {/* white halo first so the cross shows on dark colours too */}
+      <path d="M18 18 82 82M82 18 18 82" stroke="#fff" strokeWidth="4" strokeLinecap="round" vectorEffect="non-scaling-stroke" fill="none" />
+      <path d="M18 18 82 82M82 18 18 82" stroke="#3b2a2a" strokeWidth="1.75" strokeLinecap="round" vectorEffect="non-scaling-stroke" fill="none" />
+    </svg>
   );
 }
