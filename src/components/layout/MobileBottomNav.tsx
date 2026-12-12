@@ -11,13 +11,13 @@ type Item = { key: string; label: string; full: string; href: string; Icon: Luci
 const ITEMS: Item[] = [
   { key: "home", label: "Home", full: "Home", href: "/", Icon: House, active: (p) => p === "/" },
   { key: "collections", label: "Collections", full: "Collections", href: "/collections", Icon: LayoutGrid, active: (p) => p.startsWith("/collections") },
-  { key: "new", label: "New", full: "New launches", href: "/shop?sort=newest", Icon: Sparkles, active: (p, s) => p.startsWith("/shop") && s === "newest" },
+  { key: "new", label: "New", full: "New launches", href: "/shop?show=new", Icon: Sparkles, active: (p, s) => p.startsWith("/shop") && s === "new" },
   { key: "wishlist", label: "Wishlist", full: "Wishlist", href: "/account/wishlist", Icon: Heart, active: (p) => p.startsWith("/account/wishlist") },
 ];
 
 function Bar() {
   const path = usePathname();
-  const sort = useSearchParams().get("sort");
+  const sort = useSearchParams().get("show");
   const { count, setOpen } = useCart();
 
   const cell = "group relative flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-2xl px-0.5 py-2 text-center text-[0.6rem] font-semibold leading-none tracking-tight outline-none min-[360px]:text-[0.68rem] min-[360px]:tracking-normal";
@@ -60,7 +60,7 @@ export function MobileBottomNav() {
 
 function Rail() {
   const path = usePathname();
-  const sort = useSearchParams().get("sort");
+  const sort = useSearchParams().get("show");
   const { count, setOpen } = useCart();
   const btn = "group relative grid h-10 w-10 place-items-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-gold-deep";
   const tip = "pointer-events-none absolute left-full top-1/2 ml-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-espresso px-3 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ivory opacity-0 shadow-lg transition duration-200 group-hover:translate-x-1 group-hover:opacity-100 group-focus-visible:opacity-100";

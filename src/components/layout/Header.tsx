@@ -84,7 +84,7 @@ export function Header({ categories, collections }: { categories: Category[]; co
           {/* left: nav (desktop) / menu button (mobile) */}
           <motion.nav aria-label="Primary" className="hidden items-center gap-1 lg:flex" {...rise(0)}>
             {navItem({ id: "shop", href: "/shop", label: "Shop", mega: "shop", active: pathname === "/shop" })}
-            {navItem({ id: "new", href: "/shop?sort=newest", label: "New Arrivals", active: false })}
+            {navItem({ id: "new", href: "/shop?show=new", label: "New Arrivals", active: false })}
             {navItem({ id: "col", href: "/collections", label: "Collections", mega: "collections", active: pathname.startsWith("/collections") })}
             {navItem({ id: "about", href: "/about", label: "About", active: pathname === "/about" })}
             {navItem({ id: "contact", href: "/contact", label: "Contact", active: pathname === "/contact" })}

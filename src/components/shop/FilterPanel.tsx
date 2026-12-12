@@ -65,7 +65,8 @@ export function FilterPanel({ facets, total, children }: { facets: Facets; total
   const min = sp.get("min"), max = sp.get("max");
   const inStock = sp.get("inStock") === "1";
   const activeCount = sizes.length + colors.length + (inStock ? 1 : 0) + (min || max ? 1 : 0);
-  const sort = (sp.get("sort") ?? "newest") as (typeof SORTS)[number]["value"];
+  const defaultSort = sp.get("show") === "best" ? "popular" : "newest";
+  const sort = (sp.get("sort") ?? defaultSort) as (typeof SORTS)[number]["value"];
 
   // Active-filter chips (each removable on its own)
   const chips: { key: string; label: React.ReactNode; remove(): void }[] = [
@@ -126,7 +127,7 @@ export function FilterPanel({ facets, total, children }: { facets: Facets; total
           </button>
           <p className="text-sm text-taupe-deep" aria-live="polite">{pending ? "Updating…" : <><b className="font-medium text-espresso">{total}</b> {total === 1 ? "piece" : "pieces"}</>}</p>
         </div>
-        <Dropdown label="Sort by" prefix="Sort by" value={sort} options={[...SORTS]} onChange={(v) => update((p) => (v === "newest" ? p.delete("sort") : p.set("sort", v)))} />
+        <Dropdown label="Sort by" prefix="Sort by" value={sort} options={[...SORTS]} onChange={(v) => update((p) => (v === defaultSort ? p.delete("sort") : p.set("sort", v)))} />
       </div>
 
       {/* Active filters */}

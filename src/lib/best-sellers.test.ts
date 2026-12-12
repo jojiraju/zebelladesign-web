@@ -20,3 +20,22 @@ describe("pickBestSellers", () => {
     expect(pickBestSellers([product({ id: "a" }), product({ id: "b" })])).toEqual([]);
   });
 });
+
+describe("shop page views", () => {
+  it("best view keeps only flagged or sold products", async () => {
+    const { matchesView } = await import("./best-sellers");
+    const items = [product({ id: "a" }), product({ id: "b", bestSeller: true }), product({ id: "c", soldCount: 1 })];
+    expect(items.filter((p) => matchesView(p, "best")).map((p) => p.id)).toEqual(["b", "c"]);
+  });
+
+  it("new view keeps only products marked New arrival", async () => {
+    const { matchesView } = await import("./best-sellers");
+    const items = [product({ id: "a" }), product({ id: "b", newArrival: true })];
+    expect(items.filter((p) => matchesView(p, "new")).map((p) => p.id)).toEqual(["b"]);
+  });
+
+  it("no view keeps everything", async () => {
+    const { matchesView } = await import("./best-sellers");
+    expect(matchesView(product(), undefined)).toBe(true);
+  });
+});

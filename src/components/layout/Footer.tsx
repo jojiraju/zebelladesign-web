@@ -71,7 +71,7 @@ export function Footer({ settings, categories }: { settings: StoreSettings; cate
 
         <nav aria-label="Shop"><Heading>Shop</Heading>
           <ul className="space-y-3 text-sm">
-            <li><Link className={link} href="/shop?sort=newest"><span aria-hidden className={arrow} />New Arrivals</Link></li>
+            <li><Link className={link} href="/shop?show=new"><span aria-hidden className={arrow} />New Arrivals</Link></li>
             <li><Link className={link} href="/collections"><span aria-hidden className={arrow} />Collections</Link></li>
             {categories.slice(0, 5).map((c) => <li key={c.id}><Link className={link} href={`/categories/${c.slug}`}><span aria-hidden className={arrow} />{c.name}</Link></li>)}
           </ul>

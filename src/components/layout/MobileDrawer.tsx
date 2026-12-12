@@ -95,7 +95,7 @@ export function MobileDrawer({ open, onClose, categories, collections }: { open:
               {/* Main navigation */}
               <nav aria-label="Mobile" className="mt-3">
                 <Row href="/shop" label="Shop" hint="Everything, newest first" onClose={onClose} />
-                <Row href="/shop?sort=newest" label="New Arrivals" hint="Just landed" onClose={onClose} />
+                <Row href="/shop?show=new" label="New Arrivals" hint="Just landed" onClose={onClose} />
 
                 {collections.length > 0 && (
                   <Fold id="m-collections" label="Collections" hint={`${collections.length} curated edits`} open={fold === "collections"} onToggle={() => setFold(fold === "collections" ? null : "collections")}>

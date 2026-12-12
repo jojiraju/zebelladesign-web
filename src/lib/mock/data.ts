@@ -100,20 +100,20 @@ export const MOCK_SETTINGS: StoreSettings = {
 };
 
 export const MOCK_HOMEPAGE: HomepageContent = {
-  hero: { textInImage: true, imageUrl: "/art/hero-banner.webp", mobileImageUrl: "/art/hero-banner-mobile.webp", eyebrow: "Zebella Designs", heading: "Designed to be remembered", ctaLabel: "Shop the Collection", ctaHref: "/shop", secondaryLabel: "New Arrivals", secondaryHref: "/shop?sort=newest" },
+  hero: { textInImage: true, imageUrl: "/art/hero-banner.webp", mobileImageUrl: "/art/hero-banner-mobile.webp", eyebrow: "Zebella Designs", heading: "Designed to be remembered", ctaLabel: "Shop the Collection", ctaHref: "/shop", secondaryLabel: "New Arrivals", secondaryHref: "/shop?show=new" },
   // Banner images (artwork carries its own text). Add more here and the hero turns into a sliding carousel.
   heroSlides: [
-    { textInImage: true, imageUrl: "/art/hero-banner.webp", mobileImageUrl: "/art/hero-banner-mobile.webp", eyebrow: "Zebella Designs", heading: "Designed to be remembered", ctaLabel: "Shop the Collection", ctaHref: "/shop", secondaryLabel: "New Arrivals", secondaryHref: "/shop?sort=newest" },
-    { textInImage: true, imageUrl: "/art/hero-new-arrivals.webp", mobileImageUrl: "/art/hero-new-arrivals-mobile.webp", eyebrow: "Zebella Designs", heading: "New Arrivals", ctaLabel: "Shop Now", ctaHref: "/shop?sort=newest"},
+    { textInImage: true, imageUrl: "/art/hero-banner.webp", mobileImageUrl: "/art/hero-banner-mobile.webp", eyebrow: "Zebella Designs", heading: "Designed to be remembered", ctaLabel: "Shop the Collection", ctaHref: "/shop", secondaryLabel: "New Arrivals", secondaryHref: "/shop?show=new" },
+    { textInImage: true, imageUrl: "/art/hero-new-arrivals.webp", mobileImageUrl: "/art/hero-new-arrivals-mobile.webp", eyebrow: "Zebella Designs", heading: "New Arrivals", ctaLabel: "Shop Now", ctaHref: "/shop?show=new"},
     { textInImage: true, imageUrl: "/art/hero-festive.webp", mobileImageUrl: "/art/hero-festive-mobile.webp", eyebrow: "Zebella Designs", heading: "Festive Collection", ctaLabel: "Explore Collection", ctaHref: "/collections/festive-wear" },
     { textInImage: true, imageUrl: "/art/hero-ethnic.webp", mobileImageUrl: "/art/hero-ethnic-mobile.webp", eyebrow: "Zebella Designs", heading: "Elegant Ethnic Wear", ctaLabel: "Shop the Collection", ctaHref: "/shop" },
   ],
   featuredCollections: [
-    { title: "New Arrivals", subtitle: "Just landed", imageUrl: "/art/tile-new.webp", href: "/shop?sort=newest", size: "large" },
+    { title: "New Arrivals", subtitle: "Just landed", imageUrl: "/art/tile-new.webp", href: "/shop?show=new", size: "large" },
     { title: "Christmas Collection", imageUrl: collectionImg("christmas-collection", "/art/collection-christmas.svg"), href: "/collections/christmas-collection", size: "tall" },
     { title: "Festive Wear", imageUrl: collectionImg("festive-wear", "/art/tile-ethnic.svg"), href: "/collections/festive-wear", size: "wide" },
     { title: "Signature Collection", imageUrl: collectionImg("signature-collection", "/art/tile-signature.svg"), href: "/collections/signature-collection", size: "small" },
-    { title: "Best Sellers", imageUrl: "/art/tile-best.webp", href: "/shop?sort=popular", size: "small" },
+    { title: "Best Sellers", imageUrl: "/art/tile-best.webp", href: "/shop?show=best", size: "small" },
   ],
   featuredProductIds: PRODUCT_SPECS.filter((p) => p.flags.includes("f") || p.flags.includes("b")).slice(0, 8).map((p) => p.slug),
   brandStory: {

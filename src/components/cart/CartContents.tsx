@@ -23,7 +23,7 @@ function EmptyBag({ onNavigate, variant }: { onNavigate?: () => void; variant: V
         <p className="mt-6 font-serif text-3xl sm:text-4xl">Your bag is empty</p>
         <p className="mx-auto mt-2 max-w-xs text-taupe-deep">Discover something you&apos;ll love — new arrivals are waiting.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/shop?sort=newest" onClick={onNavigate} className="btn btn-solid">New arrivals</Link>
+          <Link href="/shop?show=new" onClick={onNavigate} className="btn btn-solid">New arrivals</Link>
           <Link href="/collections" onClick={onNavigate} className="btn btn-ghost">Collections</Link>
         </div>
       </div>

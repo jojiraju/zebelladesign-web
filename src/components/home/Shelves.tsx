@@ -40,7 +40,7 @@ export function BestSellers({ products }: { products: Product[] }) {
   if (!products.length) return null;
   return (
     <section className="container-x mt-12 sm:mt-20" aria-labelledby="bs-h">
-      <ShelfHead id="bs-h" title="Best" accent="Sellers" subtitle="The pieces everyone is loving" href="/shop?sort=popular" seeAllLabel="View All" />
+      <ShelfHead id="bs-h" title="Best" accent="Sellers" subtitle="The pieces everyone is loving" href="/shop?show=best" seeAllLabel="View All" />
       {/* Phones show two rows of two (the rest are under View All); from sm up it is the swipeable two-row / four-across layout. */}
       <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:snap-x sm:auto-cols-[31%] sm:grid-flow-col sm:grid-cols-none sm:grid-rows-2 sm:overflow-x-auto sm:pb-2 sm:[scrollbar-width:none] md:auto-cols-auto md:grid-flow-row md:grid-cols-4 md:grid-rows-none md:gap-x-5 md:gap-y-10 md:overflow-visible [&::-webkit-scrollbar]:hidden">
         {products.slice(0, 8).map((p, i) => (
@@ -56,7 +56,7 @@ export function NewArrivals({ products }: { products: Product[] }) {
   if (!products.length) return null;
   return (
     <section className="container-x mt-14 sm:mt-24" aria-labelledby="na-h">
-      <ShelfHead id="na-h" title="New" accent="Arrivals" subtitle="Fresh from the design studio" href="/shop?sort=newest" seeAllLabel="View All" />
+      <ShelfHead id="na-h" title="New" accent="Arrivals" subtitle="Fresh from the design studio" href="/shop?show=new" seeAllLabel="View All" />
       {/* Phones: a 2×2 grid (the rest are under View All). Tablets: 3 across, desktop: exactly 4 across the page width; more by swiping or the arrows. */}
       <ScrollRail>
         {products.slice(0, 10).map((p) => (

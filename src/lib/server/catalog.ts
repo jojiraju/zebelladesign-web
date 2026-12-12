@@ -1,4 +1,5 @@
 import "server-only";
+import { byBestSelling, matchesView, type ShopView } from "@/lib/best-sellers";
 import { availableUnits, effectivePrice } from "../commerce/catalog-rules";
 import { isApiConfigured, useMockApi } from "../api/client";
 import { mockCatalog } from "../mock/api";
@@ -68,6 +69,7 @@ export async function getProductBySlug(slug: string): Promise<Product | undefine
 }
 
 export interface ProductFilters {
+  view?: ShopView; // best sellers / new arrivals only
   q?: string;
   category?: string;
   collection?: string; // slug
@@ -95,6 +97,7 @@ export async function queryProducts(f: ProductFilters): Promise<ProductPage> {
   const q = f.q?.trim().toLowerCase();
 
   const base = all.filter((p) => {
+    if (!matchesView(p, f.view)) return false;
     if (f.category && p.categorySlug !== f.category) return false;
     if (f.collection && (!collectionId || !p.collectionIds.includes(collectionId))) return false;
     if (q && !`${p.name} ${p.sku} ${p.description} ${p.categorySlug}`.toLowerCase().includes(q)) return false;
@@ -127,7 +130,7 @@ export async function queryProducts(f: ProductFilters): Promise<ProductPage> {
     newest: (a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0),
     "price-asc": (a, b) => effectivePrice(a) - effectivePrice(b),
     "price-desc": (a, b) => effectivePrice(b) - effectivePrice(a),
-    popular: (a, b) => (b.soldCount ?? 0) - (a.soldCount ?? 0),
+    popular: byBestSelling,
   };
   filtered.sort(sorters[f.sort ?? "newest"]);
 

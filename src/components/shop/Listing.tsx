@@ -15,13 +15,17 @@ const num = (v: string | undefined) => (v && /^\d+$/.test(v) ? Number(v) : undef
 
 export function filtersFromSearchParams(sp: SP): ProductFilters {
   const sort = one(sp.sort);
+  const show = one(sp.show);
+  const view = show === "best" || show === "new" ? show : undefined;
   const min = num(one(sp.min)), max = num(one(sp.max));
   return {
     q: one(sp.q)?.slice(0, 80),
     sizes: arr(sp.size), colors: arr(sp.color),
     inStock: one(sp.inStock) === "1",
     minPrice: min != null ? min * 100 : undefined, maxPrice: max != null ? max * 100 : undefined,
-    sort: sort === "price-asc" || sort === "price-desc" || sort === "popular" ? sort : "newest",
+    view,
+    // Best sellers default to most popular; everything else to newest.
+    sort: sort === "price-asc" || sort === "price-desc" || sort === "popular" || sort === "newest" ? sort : view === "best" ? "popular" : "newest",
     page: num(one(sp.page)) ?? 1,
   };
 }

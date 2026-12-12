@@ -75,7 +75,7 @@ export const DEFAULT_HOMEPAGE: HomepageContent = {
     ctaLabel: "Shop the Collection",
     ctaHref: "/shop",
     secondaryLabel: "New Arrivals",
-    secondaryHref: "/shop?sort=newest",
+    secondaryHref: "/shop?show=new",
   },
   featuredCollections: [],
   featuredProductIds: [],
