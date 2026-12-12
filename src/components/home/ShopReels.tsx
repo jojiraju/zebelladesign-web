@@ -10,7 +10,7 @@
  *  - "View all" opens /shop-from-reels, a grid of every reel.
  */
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -23,6 +23,7 @@ import { useToast } from "@/components/providers/ToastProvider";
 import { formatINR } from "@/lib/commerce/money";
 import { availableUnits, effectivePrice, needsColor, needsSize, totalAvailable } from "@/lib/commerce/catalog-rules";
 import { ART } from "@/lib/art";
+import { MIN_VISIBLE, pickPlayingReel } from "@/lib/reels";
 import type { Product } from "@/lib/types";
 
 const WHEEL_COOLDOWN_MS = 600;
@@ -50,21 +51,54 @@ export function ReelsHeading({ instagram, as: H = "h2" }: { instagram?: string; 
 }
 
 /* ------------------------------------------------------------------ */
+/* Which previews may play                                             */
+/*  - phones/tablets: only the card most in view (decoding several      */
+/*    videos at once is what makes phones stutter)                      */
+/*  - none while the full-screen player is open                         */
+/* ------------------------------------------------------------------ */
+const ONE_AT_A_TIME = "(max-width: 1023px)";
+const previews = { ratios: new Map<string, number>(), playing: null as string | null, viewerOpen: false, listeners: new Set<() => void>() };
+const notify = () => previews.listeners.forEach((l) => l());
+const subscribe = (l: () => void) => { previews.listeners.add(l); return () => { previews.listeners.delete(l); }; };
+function reportVisible(id: string, ratio: number) {
+  if (ratio > 0) previews.ratios.set(id, ratio); else previews.ratios.delete(id);
+  const next = pickPlayingReel(previews.ratios, previews.playing);
+  if (next !== previews.playing) { previews.playing = next; notify(); }
+}
+function setViewerOpen(open: boolean) { previews.viewerOpen = open; notify(); }
+const usePlayingPreview = () => useSyncExternalStore(subscribe, () => previews.playing, () => null);
+const useViewerOpen = () => useSyncExternalStore(subscribe, () => previews.viewerOpen, () => false);
+function useOneAtATime() {
+  return useSyncExternalStore(
+    (l) => { const m = window.matchMedia(ONE_AT_A_TIME); m.addEventListener("change", l); return () => m.removeEventListener("change", l); },
+    () => window.matchMedia(ONE_AT_A_TIME).matches, () => true,
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Card: still image, or a muted looping 3s preview while visible      */
 /* ------------------------------------------------------------------ */
 function ReelThumb({ product, sizes, previewMode = "visible", hovered = false, caption = false, index = 0 }: { product: Product; sizes: string; previewMode?: "visible" | "hover"; hovered?: boolean; caption?: boolean; index?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const id = useId();
   const [visible, setVisible] = useState(false);
+  const oneAtATime = useOneAtATime();
+  const playingPreview = usePlayingPreview();
+  const viewerOpen = useViewerOpen();
   const hasVideo = !!product.videoUrl;
-  const playing = hasVideo && (previewMode === "hover" ? hovered : visible);
+  const playing = hasVideo && !viewerOpen && (previewMode === "hover" ? hovered : oneAtATime ? playingPreview === id : visible);
 
   useEffect(() => {
     if (!hasVideo || previewMode !== "visible" || !ref.current) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "100px", threshold: 0.35 });
+    const io = new IntersectionObserver(([e]) => {
+      const ratio = e.isIntersecting ? e.intersectionRatio : 0;
+      setVisible(ratio >= MIN_VISIBLE);
+      reportVisible(id, ratio);
+    }, { threshold: [0, 0.2, MIN_VISIBLE, 0.5, 0.65, 0.8, 1] });
     io.observe(ref.current);
-    return () => io.disconnect();
-  }, [hasVideo, previewMode]);
+    return () => { io.disconnect(); reportVisible(id, 0); };
+  }, [hasVideo, previewMode, id]);
 
   useEffect(() => {
     const v = videoRef.current;
@@ -85,11 +119,11 @@ function ReelThumb({ product, sizes, previewMode = "visible", hovered = false, c
         <>
           <span aria-hidden className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-espresso/85 via-espresso/30 to-transparent" />
           {hasVideo && (
-            <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-md">
+            <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-black/50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#ff5c8a]" />Reel
             </span>
           )}
-          <span aria-hidden className="absolute right-2.5 top-2.5 grid h-9 w-9 place-items-center rounded-full bg-white/25 text-white ring-1 ring-white/40 backdrop-blur-md transition duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-gold-deep">
+          <span aria-hidden className="absolute right-2.5 top-2.5 grid h-9 w-9 place-items-center rounded-full bg-black/30 text-white ring-1 ring-white/50 transition duration-300 group-hover:scale-110 group-hover:bg-white group-hover:text-gold-deep">
             <Play size={14} fill="currentColor" className="ml-0.5" />
           </span>
           <span className="absolute inset-x-0 bottom-0 p-3 text-left text-ivory sm:p-4">
@@ -188,6 +222,9 @@ export function ReelViewer({ reels, startIndex, onClose }: { reels: Product[]; s
   const lastWheel = useRef(0);
   const drag = useRef<{ y: number; done: boolean } | null>(null);
 
+  // Pause every small preview behind the player while it is open.
+  useEffect(() => { setViewerOpen(true); return () => setViewerOpen(false); }, []);
+
   const go = useCallback((d: number) => {
     setSheet(false);
     setIndex((i) => Math.min(Math.max(i + d, 0), reels.length - 1));
@@ -270,7 +307,7 @@ export function ReelViewer({ reels, startIndex, onClose }: { reels: Product[]; s
         {/* soft top / bottom shading for legibility, plus a reel counter */}
         <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-black/45 to-transparent" />
         <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/60 to-transparent" />
-        <span className="pointer-events-none absolute left-4 top-6 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-white backdrop-blur-md">
+        <span className="pointer-events-none absolute left-4 top-6 rounded-full bg-black/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-white">
           {String(index + 1).padStart(2, "0")} / {String(reels.length).padStart(2, "0")}
         </span>
 

@@ -18,3 +18,21 @@ describe("getReelProducts", () => {
     expect(getReelProducts([product("a"), product("b", "")])).toEqual([]);
   });
 });
+
+describe("pickPlayingReel", () => {
+  it("plays the reel most in view", async () => {
+    const { pickPlayingReel } = await import("./reels");
+    expect(pickPlayingReel(new Map([["a", 0.4], ["b", 0.9], ["c", 0.6]]))).toBe("b");
+  });
+
+  it("plays nothing when no reel is visible enough", async () => {
+    const { pickPlayingReel } = await import("./reels");
+    expect(pickPlayingReel(new Map([["a", 0.2], ["b", 0]]))).toBeNull();
+    expect(pickPlayingReel(new Map())).toBeNull();
+  });
+
+  it("keeps the current reel on a tie, so playback doesn't flicker", async () => {
+    const { pickPlayingReel } = await import("./reels");
+    expect(pickPlayingReel(new Map([["a", 1], ["b", 1]]), "b")).toBe("b");
+  });
+});
