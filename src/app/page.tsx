@@ -3,6 +3,7 @@ import { ShopReels } from "@/components/home/ShopReels";
 import { Emblem } from "@/components/home/Emblem";
 import { ScrollMarquee } from "@/components/home/ScrollMarquee";
 import { AdCarousel } from "@/components/home/AdCarousel";
+import { pickBestSellers } from "@/lib/best-sellers";
 import { getReelProducts } from "@/lib/reels";
 import { CategoryRail, BestSellers, NewArrivals, TrustStrip } from "@/components/home/Shelves";
 import { AllProducts } from "@/components/home/AllProducts";
@@ -19,9 +20,8 @@ export default async function HomePage() {
     getHomepage(), getPublishedProducts(), getCategories(), getCollections(), getTestimonials(), getAdvertisements(),
   ]);
 
-  // Best sellers: flagged first, then by units sold.
-  const bestSorted = [...products].sort((a, b) => Number(b.bestSeller) - Number(a.bestSeller) || (b.soldCount ?? 0) - (a.soldCount ?? 0));
-  const best = bestSorted.slice(0, 8);
+  // Best sellers: only flagged or actually sold products (section hides when none).
+  const best = pickBestSellers(products);
   const bestIds = new Set(best.map((p) => p.id));
 
   // New arrivals: flagged new (not already a best seller) -> newest not in best sellers -> newest overall.
