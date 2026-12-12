@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Gem, Heart, Palette, PackageCheck, Scissors, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import { collectionArt } from "@/lib/art";
-import { getCollections, getHomepage } from "@/lib/server/catalog";
+import { getCollections, getHomepage, getPublishedProducts } from "@/lib/server/catalog";
+import { showcasePhoto } from "@/lib/best-sellers";
 import { Reveal, WordReveal } from "@/components/ui/motion";
 import { Rise3D, ScrollStatement, TiltCard } from "@/components/ui/fx";
 import { ScrollMarquee } from "@/components/home/ScrollMarquee";
@@ -30,13 +31,14 @@ const PROMISES = [
 ];
 
 export default async function AboutPage() {
-  const [{ brandStory: s }, collections] = await Promise.all([getHomepage(), getCollections()]);
+  const [{ brandStory: s }, collections, products] = await Promise.all([getHomepage(), getCollections(), getPublishedProducts()]);
   const values = s.points?.length ? s.points : [
     { title: "Designed in-house", text: "Original silhouettes drawn and fitted by our own team." },
     { title: "Finished by hand", text: "Trims, hems and embroidery completed with care." },
     { title: "Made to be loved", text: "Soft fabrics, true colours and a fit that flatters." },
   ];
-  const story = s.imageUrl || "/art/story.svg";
+  // Hero shows one of her designs (the founder has her own photo in the story section below).
+  const hero = showcasePhoto(products) || s.imageUrl || "/art/story.svg";
 
   return (
     <div className="overflow-x-clip pb-8">
@@ -57,7 +59,7 @@ export default async function AboutPage() {
           <div aria-hidden className="fx-drift absolute -right-6 -top-6 h-40 w-40 rounded-full bg-gradient-to-br from-blush to-rose-soft/60" />
           <div aria-hidden className="fx-spin absolute -bottom-8 left-8 h-52 w-52 rounded-full border border-dashed border-gold/50" />
           <div className="absolute inset-x-0 top-0 mx-auto h-[94%] w-[78%] overflow-hidden rounded-t-[999px] rounded-b-3xl shadow-[0_40px_80px_-40px_rgba(35,26,29,.55)]">
-            <Image src={story} alt="" fill priority sizes="(min-width:1024px) 36vw, 78vw" className="fx-breathe object-cover object-top" />
+            <Image src={hero} alt="" fill priority sizes="(min-width:1024px) 36vw, 78vw" className="fx-breathe object-cover object-top" />
           </div>
           <div className="fx-bob absolute left-[6%] top-[10%] flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_20px_40px_-24px_rgba(143,74,91,.7)]">
             <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-gold to-gold-deep text-white"><Heart size={18} aria-hidden /></span>

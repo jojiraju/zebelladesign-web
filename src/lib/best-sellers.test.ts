@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { pickBestSellers } from "./best-sellers";
+import { pickBestSellers, showcasePhoto } from "./best-sellers";
 import { product } from "@/test/fixtures";
 
 describe("pickBestSellers", () => {
@@ -37,5 +37,24 @@ describe("shop page views", () => {
   it("no view keeps everything", async () => {
     const { matchesView } = await import("./best-sellers");
     expect(matchesView(product(), undefined)).toBe(true);
+  });
+});
+
+describe("showcasePhoto", () => {
+  const img = (url: string) => [{ url, alt: "" }];
+  it("uses the top best seller's first photo", () => {
+    const products = [
+      { bestSeller: false, soldCount: 0, images: img("/a.jpg") },
+      { bestSeller: false, soldCount: 3, images: img("/sold.jpg") },
+      { bestSeller: true, soldCount: 0, images: img("/flag.jpg") },
+    ];
+    expect(showcasePhoto(products)).toBe("/flag.jpg");
+  });
+  it("falls back to the first product with a photo when nothing has sold", () => {
+    expect(showcasePhoto([{ bestSeller: false, soldCount: 0, images: [] }, { bestSeller: false, soldCount: 0, images: img("/b.jpg") }])).toBe("/b.jpg");
+  });
+  it("skips best sellers without a photo and returns undefined when no product has one", () => {
+    expect(showcasePhoto([{ bestSeller: true, soldCount: 0, images: [] }, { bestSeller: false, soldCount: 0, images: img("/c.jpg") }])).toBe("/c.jpg");
+    expect(showcasePhoto([{ bestSeller: true, soldCount: 2, images: [] }])).toBeUndefined();
   });
 });

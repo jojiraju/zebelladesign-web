@@ -22,3 +22,9 @@ export function matchesView(p: Flags, view: ShopView | undefined): boolean {
 export function pickBestSellers<T extends Pick<Product, "bestSeller" | "soldCount">>(products: T[], limit = 8): T[] {
   return products.filter(isBestSeller).sort(byBestSelling).slice(0, limit);
 }
+
+/** One product photo to show off a design: the top best seller's, else the first product that has a photo. */
+export function showcasePhoto(products: Pick<Product, "bestSeller" | "soldCount" | "images">[]): string | undefined {
+  const withPhoto = products.filter((p) => p.images[0]?.url);
+  return (pickBestSellers(withPhoto, 1)[0] ?? withPhoto[0])?.images[0].url;
+}
