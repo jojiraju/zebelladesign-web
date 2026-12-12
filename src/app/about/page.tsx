@@ -37,8 +37,6 @@ export default async function AboutPage() {
     { title: "Made to be loved", text: "Soft fabrics, true colours and a fit that flatters." },
   ];
   const story = s.imageUrl || "/art/story.svg";
-  // Small tilted photo in the hero: the first collection with a photo, else the brand illustration.
-  const inset = collections.find((c) => c.imageUrl)?.imageUrl || "/art/tile-signature.svg";
 
   return (
     <div className="overflow-x-clip pb-8">
@@ -58,11 +56,8 @@ export default async function AboutPage() {
         <Reveal className="relative mx-auto aspect-[5/6] w-full max-w-lg lg:max-w-none" y={40}>
           <div aria-hidden className="fx-drift absolute -right-6 -top-6 h-40 w-40 rounded-full bg-gradient-to-br from-blush to-rose-soft/60" />
           <div aria-hidden className="fx-spin absolute -bottom-8 left-8 h-52 w-52 rounded-full border border-dashed border-gold/50" />
-          <div className="absolute right-0 top-0 h-[88%] w-[68%] overflow-hidden rounded-t-[999px] rounded-b-3xl shadow-[0_40px_80px_-40px_rgba(35,26,29,.55)]">
-            <Image src={story} alt="" fill priority sizes="(min-width:1024px) 30vw, 60vw" className="fx-breathe object-cover object-top" />
-          </div>
-          <div className="absolute bottom-0 left-0 h-[52%] w-[44%] -rotate-3 overflow-hidden rounded-3xl border-4 border-ivory shadow-[0_30px_60px_-30px_rgba(35,26,29,.5)]">
-            <Image src={inset} alt="" fill sizes="(min-width:1024px) 20vw, 40vw" className="object-cover object-top" />
+          <div className="absolute inset-x-0 top-0 mx-auto h-[94%] w-[78%] overflow-hidden rounded-t-[999px] rounded-b-3xl shadow-[0_40px_80px_-40px_rgba(35,26,29,.55)]">
+            <Image src={story} alt="" fill priority sizes="(min-width:1024px) 36vw, 78vw" className="fx-breathe object-cover object-top" />
           </div>
           <div className="fx-bob absolute left-[6%] top-[10%] flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_20px_40px_-24px_rgba(143,74,91,.7)]">
             <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-gold to-gold-deep text-white"><Heart size={18} aria-hidden /></span>
