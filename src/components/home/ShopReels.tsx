@@ -10,7 +10,7 @@
  *  - "View all" opens /shop-from-reels, a grid of every reel.
  */
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -23,7 +23,6 @@ import { useToast } from "@/components/providers/ToastProvider";
 import { formatINR } from "@/lib/commerce/money";
 import { availableUnits, effectivePrice, needsColor, needsSize, totalAvailable } from "@/lib/commerce/catalog-rules";
 import { ART } from "@/lib/art";
-import { MIN_VISIBLE, pickPlayingReel } from "@/lib/reels";
 import type { Product } from "@/lib/types";
 
 const WHEEL_COOLDOWN_MS = 600;
@@ -51,29 +50,12 @@ export function ReelsHeading({ instagram, as: H = "h2" }: { instagram?: string; 
 }
 
 /* ------------------------------------------------------------------ */
-/* Which previews may play                                             */
-/*  - phones/tablets: only the card most in view (decoding several      */
-/*    videos at once is what makes phones stutter)                      */
-/*  - none while the full-screen player is open                         */
+/* Previews pause while the full-screen player is open                 */
 /* ------------------------------------------------------------------ */
-const ONE_AT_A_TIME = "(max-width: 1023px)";
-const previews = { ratios: new Map<string, number>(), playing: null as string | null, viewerOpen: false, listeners: new Set<() => void>() };
-const notify = () => previews.listeners.forEach((l) => l());
+const previews = { viewerOpen: false, listeners: new Set<() => void>() };
 const subscribe = (l: () => void) => { previews.listeners.add(l); return () => { previews.listeners.delete(l); }; };
-function reportVisible(id: string, ratio: number) {
-  if (ratio > 0) previews.ratios.set(id, ratio); else previews.ratios.delete(id);
-  const next = pickPlayingReel(previews.ratios, previews.playing);
-  if (next !== previews.playing) { previews.playing = next; notify(); }
-}
-function setViewerOpen(open: boolean) { previews.viewerOpen = open; notify(); }
-const usePlayingPreview = () => useSyncExternalStore(subscribe, () => previews.playing, () => null);
+function setViewerOpen(open: boolean) { previews.viewerOpen = open; previews.listeners.forEach((l) => l()); }
 const useViewerOpen = () => useSyncExternalStore(subscribe, () => previews.viewerOpen, () => false);
-function useOneAtATime() {
-  return useSyncExternalStore(
-    (l) => { const m = window.matchMedia(ONE_AT_A_TIME); m.addEventListener("change", l); return () => m.removeEventListener("change", l); },
-    () => window.matchMedia(ONE_AT_A_TIME).matches, () => true,
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* Card: still image, or a muted looping 3s preview while visible      */
@@ -81,24 +63,17 @@ function useOneAtATime() {
 function ReelThumb({ product, sizes, previewMode = "visible", hovered = false, caption = false, index = 0 }: { product: Product; sizes: string; previewMode?: "visible" | "hover"; hovered?: boolean; caption?: boolean; index?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const id = useId();
   const [visible, setVisible] = useState(false);
-  const oneAtATime = useOneAtATime();
-  const playingPreview = usePlayingPreview();
   const viewerOpen = useViewerOpen();
   const hasVideo = !!product.videoUrl;
-  const playing = hasVideo && !viewerOpen && (previewMode === "hover" ? hovered : oneAtATime ? playingPreview === id : visible);
+  const playing = hasVideo && !viewerOpen && (previewMode === "hover" ? hovered : visible);
 
   useEffect(() => {
     if (!hasVideo || previewMode !== "visible" || !ref.current) return;
-    const io = new IntersectionObserver(([e]) => {
-      const ratio = e.isIntersecting ? e.intersectionRatio : 0;
-      setVisible(ratio >= MIN_VISIBLE);
-      reportVisible(id, ratio);
-    }, { threshold: [0, 0.2, MIN_VISIBLE, 0.5, 0.65, 0.8, 1] });
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "100px", threshold: 0.35 });
     io.observe(ref.current);
-    return () => { io.disconnect(); reportVisible(id, 0); };
-  }, [hasVideo, previewMode, id]);
+    return () => io.disconnect();
+  }, [hasVideo, previewMode]);
 
   useEffect(() => {
     const v = videoRef.current;
