@@ -40,45 +40,7 @@ export const DEFAULT_POLICIES: { shipping?: string; returns?: string; privacy?: 
 <h2>Questions?</h2>
 <p>We are happy to help. Please ${CONTACT} and mention your order number if you have one.</p>`,
 
-  returns: `<p>We want you to love every Ze Bella piece. If something isn't quite right, here is how returns, exchanges and refunds work.</p>
-<h2>Return window</h2>
-<p>You can request a return or exchange within <strong>7 days of delivery</strong>.</p>
-<h2>What can be returned</h2>
-<p>To be accepted, the item must be:</p>
-<ul>
-<li>Unworn, unwashed and unaltered, with no stains, perfume or makeup marks.</li>
-<li>Returned with all original tags attached and in its original packaging.</li>
-<li>Sent back with the invoice or order details.</li>
-</ul>
-<p>Every return is checked when it reaches us. If an item does not meet these conditions, we will send it back to you and no refund will be made.</p>
-<h2>What cannot be returned</h2>
-<ul>
-<li>Customised, made-to-measure or altered pieces.</li>
-<li>Items bought on sale or with a clearance discount.</li>
-<li>Accessories, unless they arrive damaged.</li>
-<li>Gift cards.</li>
-</ul>
-<h2>Damaged, defective or wrong items</h2>
-<p>If your order arrives damaged, with a defect or with the wrong item, please ${CONTACT} within <strong>48 hours of delivery</strong> with your order ID and clear photos (an unboxing video helps a lot). We will arrange a free pickup and send you a replacement or a full refund, whichever you prefer.</p>
-<h2>Exchanges</h2>
-<p>Need a different size? We are happy to exchange it, subject to stock. If your size is not available, we will refund you instead. Each order can be exchanged once.</p>
-<h2>How to request a return or exchange</h2>
-<ol>
-<li>Please ${CONTACT} within 7 days of delivery with your order ID, the item(s) you want to return and the reason.</li>
-<li>We will confirm your request and arrange a pickup from your address. If pickup is not available at your PIN code, we will share our return address so you can send it by a trackable courier.</li>
-<li>Pack the item securely in its original packaging with the tags attached.</li>
-<li>Once the item reaches us and passes our quality check, we will process your exchange or refund.</li>
-</ol>
-<h2>Refunds</h2>
-<ul>
-<li>Approved refunds are made to your <strong>original payment method</strong> (UPI, card, net banking or wallet) through Razorpay.</li>
-<li>We start the refund within 2 business days of approving your return. It usually reaches your account within 5–7 business days, depending on your bank.</li>
-<li>Shipping charges paid on the original order are not refundable, except for damaged, defective or wrong items.</li>
-</ul>
-<h2>Cancellations</h2>
-<p>You can cancel your order before it is dispatched by ${CONTACT} with your order ID. We will refund the full amount to your original payment method. Once an order has been dispatched, it can no longer be cancelled, but you can return it under this policy after delivery.</p>
-<h2>Questions?</h2>
-<p>If you have any questions about returns or refunds, please ${CONTACT}. We are always happy to help.</p>`,
+  returns: `<p>We want you to love every Ze Bella piece. If something isn't quite right, here is how returns, exchanges and refunds work.</p><h2>Return Policy</h2><ul><li><p>Customers must report any product damage, defects, or missing items within <strong>24 hours of receiving the order</strong>.</p></li><li><p>In case of damage discovered during unboxing, customers must provide a <strong>clear, uninterrupted unboxing video as proof</strong>.</p></li><li><p>The unboxing video must clearly show the package condition, opening of the parcel, and the damaged or defective product.</p></li><li><p>Damage claims must be reported to our customer support team within 24 hours of delivery.</p></li><li><p>Claims submitted after the 24-hour reporting window may not be eligible for a return, replacement, or refund.</p></li><li><p>Returns and replacements are subject to verification and approval by our team.</p></li><li><p>Products must be returned in their original packaging, along with all accessories and included items, where applicable.</p></li></ul><p><strong>Important:</strong> Please inspect your order immediately upon delivery and contact us within 24 hours if you notice any damage or defects.</p><p>Every return is checked when it reaches us. If an item does not meet these conditions, we will send it back to you and no refund will be made.</p><h2>How to request a return or exchange</h2><ol><li><p>Please <a target="_blank" rel="noopener noreferrer nofollow" href="/contact">contact us</a> within 24hrs of delivery with your order ID, the item(s) you want to return and the reason.</p></li><li><p>We will confirm your request and  we will share our return address so you can send it by a trackable courier.</p></li><li><p>Pack the item securely in its original packaging with the tags attached.</p></li><li><p>Once the item reaches us and passes our quality check, we will process your exchange or refund.</p></li></ol><h2>Refunds</h2><ul><li><p>Approved refunds are made to your <strong>original payment method</strong> (UPI, card, net banking or wallet) through Razorpay.</p></li><li><p>We start the refund within 2 business days of approving your return. It usually reaches your account within 5–7 business days, depending on your bank.</p></li><li><p>Shipping charges paid on the original order are not refundable, except for damaged, defective or wrong items.</p></li></ul><h2>Cancellations</h2><p>You can cancel your order before it is dispatched by <a target="_blank" rel="noopener noreferrer nofollow" href="/contact">contact us</a> with your order ID. We will refund the full amount to your original payment method. Once an order has been dispatched, it can no longer be cancelled, but you can return it under this policy after delivery.</p><h2>Questions?</h2><p>If you have any questions about returns or refunds, please <a target="_blank" rel="noopener noreferrer nofollow" href="/contact">contact us</a>. We are always happy to help.</p>`,
 
   privacy: `<p>Ze Bella ("we", "us", "our") respects your privacy. This policy explains what personal information we collect when you visit our website or shop with us, why we collect it, who we share it with and the choices you have. It is written in line with India's Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000.</p>
 <h2>Information we collect</h2>

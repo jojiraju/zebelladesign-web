@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, ChevronDown, CircleAlert, Loader2, Lock, Mail, MapPin, RotateCcw, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, CircleAlert, Loader2, Lock, Mail, MapPin, PackageCheck, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { ART } from "@/lib/art";
 import { useAuth } from "@/components/providers/AuthProvider";
 import { useCart } from "@/components/providers/CartProvider";
@@ -269,7 +269,7 @@ export function CheckoutFlow({ methods }: { methods: ShippingMethod[] }) {
           <InfoCards items={[
             { icon: Mail, title: "Order updates", text: "Receipt and confirmation straight to your inbox." },
             { icon: Truck, title: "Live tracking", text: "Follow your parcel from dispatch to your doorstep." },
-            { icon: RotateCcw, title: "Easy returns", text: "7 days to return unworn pieces with tags." },
+            { icon: PackageCheck, title: "Quality checked", text: "Every piece is inspected before it ships." },
           ]} />
           <NextButton onClick={next} hint="Step 1 of 5 · takes about 2 minutes" />
         </Section>

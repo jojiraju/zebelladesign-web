@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Gem, Heart, Palette, PackageCheck, RotateCcw, Scissors, ShieldCheck, Sparkles, Truck } from "lucide-react";
+import { ArrowRight, Gem, Heart, Palette, PackageCheck, Scissors, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import { collectionArt } from "@/lib/art";
 import { getCollections, getHomepage } from "@/lib/server/catalog";
 import { Reveal, WordReveal } from "@/components/ui/motion";
@@ -24,7 +24,7 @@ const PROCESS = [
 
 const PROMISES = [
   { icon: Truck, stat: "5–8", unit: "days", title: "Pan-India delivery", text: "Delivered to your door in 5–8 business days.", tone: "from-blush to-rose-soft/70" },
-  { icon: RotateCcw, stat: "7", unit: "days", title: "Easy returns", text: "7 days to return unworn pieces with tags.", tone: "from-cream to-blush/80" },
+  { icon: PackageCheck, stat: "All", unit: "pieces", title: "Quality checked", text: "Every piece is inspected before it ships.", tone: "from-cream to-blush/80" },
   { icon: ShieldCheck, stat: "UPI", unit: "& cards", title: "Secure payments", text: "UPI, cards and netbanking, processed securely.", tone: "from-rose-soft/60 to-blush" },
   { icon: Scissors, stat: "Made", unit: "to fit", title: "Custom fit", text: "Selected styles can be tailored — just ask.", tone: "from-blush to-cream" },
 ];

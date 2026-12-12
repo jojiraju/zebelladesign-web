@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Check, RotateCcw, ShieldCheck, Tag, Truck, X } from "lucide-react";
+import { Check, PackageCheck, ShieldCheck, Tag, Truck, X } from "lucide-react";
 import { useCart } from "@/components/providers/CartProvider";
 import { formatINR } from "@/lib/commerce/money";
 import type { Quote } from "@/lib/types";
@@ -66,7 +66,7 @@ export function CouponBox({ quote }: { quote: Quote | null }) {
 
 const TRUST = [
   { icon: ShieldCheck, text: "Secure payment" },
-  { icon: RotateCcw, text: "7-day returns" },
+  { icon: PackageCheck, text: "Quality checked" },
   { icon: Truck, text: "Pan-India delivery" },
 ];
 export function TrustRow() {

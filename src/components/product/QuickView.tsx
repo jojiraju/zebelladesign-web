@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, RotateCcw, Truck, X } from "lucide-react";
+import { ArrowRight, PackageCheck, Truck, X } from "lucide-react";
 import { ART } from "@/lib/art";
 import { Price } from "@/components/ui/Price";
 import { ProductPurchase } from "./ProductPurchase";
@@ -67,7 +67,7 @@ export function QuickView({ product, onClose }: { product: Product; onClose(): v
           <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-line bg-white/60 px-6 py-4 sm:px-9">
             <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-taupe-deep">
               <span className="inline-flex items-center gap-1.5"><Truck size={14} className="text-gold-deep" aria-hidden />Free shipping over ₹2,999</span>
-              <span className="inline-flex items-center gap-1.5"><RotateCcw size={14} className="text-gold-deep" aria-hidden />7-day returns</span>
+              <span className="inline-flex items-center gap-1.5"><PackageCheck size={14} className="text-gold-deep" aria-hidden />Quality checked</span>
             </p>
             <Link href={`/products/${product.slug}`} className="group inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold-deep">Full details <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" aria-hidden /></Link>
           </div>

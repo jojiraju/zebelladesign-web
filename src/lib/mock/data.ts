@@ -93,7 +93,7 @@ export const MOCK_SETTINGS: StoreSettings = {
   faq: [
     { q: "How do I find my size?", a: "<p>Use the size guide on each product page. For a custom fit, message us with your measurements.</p>" },
     { q: "How long does delivery take?", a: "<p>Standard delivery takes 5–8 business days across India.</p>" },
-    { q: "Can I return or exchange an item?", a: "<p>Yes — unworn items with tags can be returned within 7 days of delivery.</p>" },
+    { q: "Can I return or exchange an item?", a: "<p>Damage, defects or missing items must be reported within 24 hours of delivery, with an unboxing video.</p>" },
     { q: "How do I track my order?", a: "<p>Use the Track Order page with your order ID and email, or check My Account.</p>" },
     { q: "Do you offer custom stitching?", a: "<p>Selected styles can be customised. Contact us and we will confirm timelines and pricing.</p>" },
   ],
