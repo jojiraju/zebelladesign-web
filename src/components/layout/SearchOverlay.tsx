@@ -127,7 +127,7 @@ export function SearchOverlay({ open, onClose, categories }: { open: boolean; on
                           <Link href={`/products/${p.slug}`} onClick={onClose} onMouseEnter={() => setActive(i)}
                             className={`flex items-center gap-4 rounded-2xl border p-3 transition ${i === active ? "border-gold bg-blush/50" : "border-line bg-white hover:border-gold"}`}>
                             <span className="relative block aspect-[3/4] w-14 shrink-0 overflow-hidden rounded-lg bg-cream"><Image src={p.images[0]?.url || ART.productPlaceholder} alt="" fill sizes="56px" className="object-cover object-top" /></span>
-                            <span className="min-w-0 flex-1"><span className="block truncate font-serif text-xl leading-tight">{p.name}</span><span className="block text-xs uppercase tracking-[0.14em] text-taupe-deep">{catName(p.categorySlug) || p.categorySlug}</span></span>
+                            <span className="min-w-0 flex-1"><span className="line-clamp-2 break-words font-serif text-xl leading-tight">{p.name}</span><span className="block text-xs uppercase tracking-[0.14em] text-taupe-deep">{catName(p.categorySlug) || p.categorySlug}</span></span>
                             <span className="text-right tabular-nums"><span className="block">{formatINR(effectivePrice(p))}</span>{p.salePrice != null && p.salePrice < p.price && <s className="block text-xs text-taupe-deep">{formatINR(p.price)}</s>}</span>
                             <ArrowRight size={16} className="hidden shrink-0 text-taupe sm:block" aria-hidden />
                           </Link>
@@ -184,7 +184,7 @@ export function SearchOverlay({ open, onClose, categories }: { open: boolean; on
                           <li key={p.id}>
                             <Link href={`/products/${p.slug}`} onClick={onClose} className="group block">
                               <span className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-cream"><Image src={p.images[0]?.url || ART.productPlaceholder} alt="" fill sizes="(min-width:640px) 20vw, 45vw" className="object-cover object-top transition-transform duration-700 group-hover:scale-105" /></span>
-                              <span className="mt-2 block truncate font-serif text-lg leading-tight">{p.name}</span>
+                              <span className="mt-2 line-clamp-2 break-words font-serif text-lg leading-tight">{p.name}</span>
                               <span className="block text-sm tabular-nums text-taupe-deep">{formatINR(effectivePrice(p))}</span>
                             </Link>
                           </li>

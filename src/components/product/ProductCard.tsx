@@ -55,7 +55,7 @@ export function ProductCard({ product, priority = false, sizes = "(min-width:102
       </div>
       <div className="mt-4 flex flex-col gap-1.5 lg:flex-row lg:items-start lg:justify-between lg:gap-3">
         <div className="min-w-0">
-          <h3 className="truncate font-serif text-xl leading-snug"><Link href={`/products/${product.slug}`} className="link-underline">{product.name}</Link></h3>
+          <h3 className="line-clamp-2 break-words font-serif text-lg leading-snug sm:text-xl"><Link href={`/products/${product.slug}`} className="link-underline">{product.name}</Link></h3>
           <Price product={product} variant="card" className="mt-1" />
         </div>
         {colors.length > 1 && (

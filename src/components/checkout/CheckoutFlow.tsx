@@ -129,7 +129,7 @@ function OrderItems({ quote }: { quote: Quote | null }) {
       {quote?.lines.map((l) => (
         <li key={l.productId + l.variantId} className="flex gap-3.5 py-3.5 text-sm first:pt-0">
           <div className="relative aspect-[3/4] w-16 shrink-0 overflow-hidden rounded-lg bg-cream"><Image src={l.image || ART.productPlaceholder} alt="" fill sizes="64px" className="object-cover object-top" /><span className="absolute right-1 top-1 grid h-5 min-w-5 place-items-center rounded-full bg-espresso px-1 text-[0.65rem] text-ivory">{l.quantity}</span></div>
-          <div className="min-w-0 flex-1"><p className="truncate font-serif text-lg leading-tight">{l.name}</p><p className="mt-0.5 text-xs text-taupe-deep">{[l.size, l.color].filter(Boolean).join(" · ")}</p>{l.issue && <p className="text-xs text-danger">{l.issue}</p>}</div>
+          <div className="min-w-0 flex-1"><p className="line-clamp-2 break-words font-serif text-lg leading-tight">{l.name}</p><p className="mt-0.5 text-xs text-taupe-deep">{[l.size, l.color].filter(Boolean).join(" · ")}</p>{l.issue && <p className="text-xs text-danger">{l.issue}</p>}</div>
           <p className="tabular-nums">{l.issue ? "—" : formatINR(l.lineTotal)}</p>
         </li>
       ))}

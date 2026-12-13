@@ -73,7 +73,7 @@ function Line({ l, compact, onNavigate }: { l: PricedLine; compact: boolean; onN
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <Link href={l.slug ? `/products/${l.slug}` : "#"} onClick={onNavigate} className={`block truncate font-serif leading-tight hover:underline ${compact ? "text-lg" : "text-xl sm:text-2xl"}`}>{l.name}</Link>
+            <Link href={l.slug ? `/products/${l.slug}` : "#"} onClick={onNavigate} className={`line-clamp-2 break-words font-serif leading-tight hover:underline ${compact ? "text-lg" : "text-xl sm:text-2xl"}`}>{l.name}</Link>
             <p className="mt-1.5 flex flex-wrap gap-1.5">
               {l.size && <span className="rounded-full bg-blush/70 px-2.5 py-0.5 text-[0.66rem] font-medium uppercase tracking-wider text-taupe-deep">Size {l.size}</span>}
               {l.color && <span className="rounded-full bg-blush/70 px-2.5 py-0.5 text-[0.66rem] font-medium uppercase tracking-wider text-taupe-deep">{l.color}</span>}
