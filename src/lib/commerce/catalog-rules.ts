@@ -17,6 +17,9 @@ export function totalAvailable(p: Pick<Product, "variants">): number {
 export const needsSize = (p: Pick<Product, "variants">) => p.variants.some((v) => !!v.size);
 export const needsColor = (p: Pick<Product, "variants">) => p.variants.some((v) => !!v.color);
 
+/** What a size or colour picker starts on: the customer chooses, unless there is only one option. */
+export const startingChoice = (options: string[]): string | undefined => (options.length === 1 ? options[0] : undefined);
+
 /**
  * Resolve the variant for a customer's size/color selection.
  * Returns an error string when the selection is incomplete or does not exist.

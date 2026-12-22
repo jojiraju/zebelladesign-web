@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MAX_QTY_PER_LINE, resolveVariant, validateCartLine } from "./catalog-rules";
+import { MAX_QTY_PER_LINE, resolveVariant, startingChoice, validateCartLine } from "./catalog-rules";
 import { product, variant } from "@/test/fixtures";
 
 describe("variant validation", () => {
@@ -47,5 +47,17 @@ describe("cart quantity validation", () => {
     expect(validateCartLine(p, line(1, "nope")).ok).toBe(false);
     expect(validateCartLine(product({ status: "archived" }), line(1)).ok).toBe(false);
     expect(validateCartLine(undefined, line(1)).ok).toBe(false);
+  });
+});
+
+describe("startingChoice", () => {
+  it("leaves the choice to the customer when there are several options", () => {
+    expect(startingChoice(["Peach Pink", "Olive", "Rust", "Sage"])).toBeUndefined();
+  });
+  it("picks the only option, as there is nothing to choose", () => {
+    expect(startingChoice(["Peach Pink"])).toBe("Peach Pink");
+  });
+  it("picks nothing when there are no options", () => {
+    expect(startingChoice([])).toBeUndefined();
   });
 });

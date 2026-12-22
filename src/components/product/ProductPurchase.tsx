@@ -6,7 +6,7 @@ import { useCart } from "@/components/providers/CartProvider";
 import { useWishlist } from "@/components/providers/WishlistProvider";
 import { useToast } from "@/components/providers/ToastProvider";
 import { flySource, flyTo } from "@/lib/fly";
-import { MAX_QTY_PER_LINE, availableUnits, needsColor, needsSize, resolveVariant } from "@/lib/commerce/catalog-rules";
+import { MAX_QTY_PER_LINE, availableUnits, needsColor, needsSize, resolveVariant, startingChoice } from "@/lib/commerce/catalog-rules";
 import type { Product } from "@/lib/types";
 
 /** Variant picker + quantity + Add to Bag / Buy Now. Used on the product page and in Quick View. */
@@ -23,8 +23,8 @@ export function ProductPurchase({ product, sizeGuide, deliveryNote, onAdded, hid
     return [...m].map(([name, hex]) => ({ name, hex }));
   }, [product]);
 
-  const [size, setSize] = useState<string | undefined>(sizes.length === 1 ? sizes[0] : undefined);
-  const [color, setColor] = useState<string | undefined>(colors[0]?.name);
+  const [size, setSize] = useState<string | undefined>(() => startingChoice(sizes));
+  const [color, setColor] = useState<string | undefined>(() => startingChoice(colors.map((c) => c.name)));
   const [wantQty, setQty] = useState(1);
   const [error, setError] = useState<string | null>(null);
   const [phase, setPhase] = useState<"idle" | "adding" | "added">("idle");
